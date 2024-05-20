@@ -6,7 +6,7 @@
 	<groupId>VRT</groupId>
 	<artifactId>VRT</artifactId>
 	<version>0.0.3-SNAPSHOT</version>
-	<packaging>jar</packaging>
+  <packaging>jar</packaging>
 
 	<name>VRTApp</name>
 	<url>http://maven.apache.org</url>

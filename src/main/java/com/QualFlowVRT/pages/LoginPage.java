@@ -29,7 +29,7 @@ public class LoginPage extends BaseClass {
 		// LoginPage Page Element definition
 		ProductName = driver.findElementByName("ValProbe RT System");
 		MainLoginUID = driver.findElementByAccessibilityId("LoginIDTextBox");
-		MainLoginPW = driver.findElementByAccessibilityId("PasswordTextBox");
+		MainLoginPW = driver.findElementByAccessibilityId("PasswordTxtBox");
 		MainLoginBtn = driver.findElementByAccessibilityId("LoginButton");
 		MainLoginCnclBtn = driver.findElementByAccessibilityId("CancelButton");
 	}

@@ -17,6 +17,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import com.QualFlowVRT.base.BaseClass;
 import com.QualFlowVRT.utility.TestUtilities;
+import com.QualFlowVRT.pages.assetDetailsPage2;
 
 public class assetHubPage extends BaseClass {
 
@@ -119,7 +120,43 @@ public class assetHubPage extends BaseClass {
 		Thread.sleep(1000);
 		return new MainHubPage();
 	}
-
+	public boolean is_AssetDisplayed(String AName) {
+		
+		List<WebElement> assetList = driver.findElementsByAccessibilityId("AssetSearchNameTextBlock");
+		
+		boolean status = false;
+		for(WebElement aList:assetList)
+		{
+			try
+			{
+				if(FetchText(aList).equalsIgnoreCase(AName))
+					status = true;
+				break;
+			}
+			catch (Exception e) {
+				status = false;
+			}
+		}
+		return status;
+	}
+	public assetDetailsPage2 click_Asset(String AName) throws IOException {
+		
+		List<WebElement> assetList = driver.findElementsByAccessibilityId("AssetSearchNameTextBlock");
+		
+		for(WebElement aList:assetList)
+		{
+			try
+			{
+				if(FetchText(aList).equalsIgnoreCase(AName))
+					click_On(aList);
+				break;
+			}
+			catch (Exception e) {
+				e.getMessage();
+			}
+		}
+		return new assetDetailsPage2();
+	}
 	// Verify the presence of Search Asset Text field
 	public boolean searchAstTxtfiled_state() {
 		WebElement searchAst_textbx = driver.findElementByAccessibilityId("searchTextBox");

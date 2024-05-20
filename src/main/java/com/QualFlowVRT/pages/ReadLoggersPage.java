@@ -42,7 +42,28 @@ public class ReadLoggersPage extends BaseClass {
 		}
 		return flag;
 	}
+	public void click_saveBtn(String destination) throws InterruptedException 
+	{
+		Thread.sleep(5000);	
+		try {
+			click_ContinuewithMissingSample(destination);
 
+		} catch (Exception e) {
+			System.out.println("Missing Samples alert message not displayed");
+		}	
+		
+		try {
+			click_ExcludeLoggers(destination);
+	//		click_ExcludeLoggers();
+		} catch (Exception e) {
+			System.out.println("Exclude Loggers alert not displayed");
+		} 
+		
+		WebElement saveBtn = driver.findElementByAccessibilityId("NextButton");
+		waitForElementEnabled(saveBtn);
+		Thread.sleep(4000);
+		click_On(saveBtn);
+	}
 	public boolean Click_ExcludeLoggers_Btn_TakeScreenshot(String destination) {
 		boolean flag = false;
 		try {
@@ -86,7 +107,9 @@ public class ReadLoggersPage extends BaseClass {
 		System.out.println("Save study  button enable state1: "+SaveStudyBtnEnabled_status());	
 		if (SaveStudyBtnEnabled_status()==true) {
 			//Click the save study button
+			Thread.sleep(8000);
 			clickOn(driver.findElementByAccessibilityId("NextButton"));
+			
 		} else {
 			while (SaveStudyBtnEnabled_status()==false) {			
 				Thread.sleep(5000);
@@ -101,20 +124,30 @@ public class ReadLoggersPage extends BaseClass {
 				
 				try {
 					click_ExcludeLoggers(destination);
-
+			//		click_ExcludeLoggers();
 				} catch (Exception e) {
 					System.out.println("Exclude Loggers alert not displayed");
 				} 
+				try
+				{
+					WebElement alertMsg = driver.findElementByAccessibilityId("Button0");
+					click_On(alertMsg);
+				}
+				catch (Exception e) {
+					e.getMessage();
+				}
 				
 				boolean SaveSTudyBtnEnableState2=SaveStudyBtnEnabled_status();
 				System.out.println("Save Study button enable state 2: "+SaveSTudyBtnEnableState2);		
 				if (SaveSTudyBtnEnableState2==true) {
+					Thread.sleep(4000);
 					clickOn(driver.findElementByAccessibilityId("NextButton"));
 					break;
 				}
 			}
 		}
 	}
+	
 	
 	//Click ContinuewithMissingSample_Btn in the Missing sample alert message if displayed in Read Loggers page
 	public void click_ContinuewithMissingSample(String destination) throws InterruptedException, IOException {
@@ -135,7 +168,7 @@ public class ReadLoggersPage extends BaseClass {
 		boolean ExcludeLoggersPopup_Displayed = driver.findElementByAccessibilityId("Popup Window").isEnabled();
 		if (ExcludeLoggersPopup_Displayed) {
 			tu.capture_Screenshot(driver, "ReadLgrPg_ExcludeLgrAlert", destination);
-			WebElement ExcludeLoggers = driver.findElementByAccessibilityId("Button1");
+			WebElement ExcludeLoggers = driver.findElementByAccessibilityId("Button0");
 			clickOn(ExcludeLoggers);
 
 			Thread.sleep(2000);
@@ -171,10 +204,40 @@ public class ReadLoggersPage extends BaseClass {
 		} catch (Exception e) {
 			System.out.println("Stop Read Command Not accepted message is not displayed...");
 		}
+		
+				try
+				{
+					WebElement Ok_Btn = driver.findElementByAccessibilityId("Button0");
+					Thread.sleep(2000);
+					clickOn(Ok_Btn);
+					Thread.sleep(1000);
+				}
+				catch (Exception e) {
+					WebElement Ok_Btn1 = driver.findElementByAccessibilityId("Button0");
+					Thread.sleep(2000);
+					clickOn(Ok_Btn1);
+					Thread.sleep(1000);
+				}
+				
 		//Thread.sleep(1200000);
 		return new MainHubPage();
 	}
-	
+	public void click_ExcludeLoggers() throws InterruptedException
+	{
+		try
+		{
+			WebElement Ok_Btn = driver.findElementByAccessibilityId("Button0");
+			Thread.sleep(2000);
+			clickOn(Ok_Btn);
+			Thread.sleep(1000);
+		}
+		catch (Exception e) {
+			WebElement Ok_Btn1 = driver.findElementByAccessibilityId("Button0");
+			Thread.sleep(2000);
+			clickOn(Ok_Btn1);
+			Thread.sleep(1000);
+		}
+	}
 	//Verify if the Stop Read Command Not accepted message displayed.
 	public boolean reReadStatus() {
 		boolean reReadStatus_alert = driver.findElementByAccessibilityId("reReadStatus").isEnabled();

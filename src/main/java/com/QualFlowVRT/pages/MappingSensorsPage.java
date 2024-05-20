@@ -51,24 +51,51 @@ public class MappingSensorsPage extends BaseClass {
 	public void sensorAutoMao_operation() throws InterruptedException {
 		WebElement SelectAll_checkbox = driver.findElementByName("Select All");
 		clickOn(SelectAll_checkbox);
-		Thread.sleep(2000);
+		Thread.sleep(4000);
 		WebElement GroupSelectionOKBtn = driver.findElementByAccessibilityId("GroupSelectionOKBtn");
 		clickOn(GroupSelectionOKBtn);
 		Thread.sleep(2000);
+		
+//		try
+//		{
+//			WebElement Yes_Btn = driver.findElementByAccessibilityId("Button1");
+//			Thread.sleep(1000);
+//			clickOn(Yes_Btn);
+//		}
+//		catch (Exception e) {
+//			WebElement Yes_Btn = driver.findElementByAccessibilityId("Button1");
+//			Thread.sleep(1000);
+//			clickOn(Yes_Btn);
+//		}
 	}
 
 	// click on program loggers
 	public ProgramLoggersPage click_NextButton_withUnmappedSensors() throws IOException, InterruptedException {
-		clickOn(NextButton);
+		Actions act = new Actions(driver);
+		try
+		{
+			Thread.sleep(3000);
+			act.click(NextButton).build().perform();
+		}
+		catch (Exception e) {
+			WebElement NextButton = driver.findElementByAccessibilityId("NextButton");
+			Thread.sleep(3000);
+			clickOn(NextButton);
+		}
+		
 		Thread.sleep(3000);		
 		
 		//Check for the Sensor count diff. alert message popup 
 		try {
-			WebElement Yes_btn = driver.findElementByName("Yes");
+			WebElement Yes_btn = driver.findElementByAccessibilityId("Button1");
+			Thread.sleep(1000);
 			clickOn(Yes_btn);
 			Thread.sleep(5000);	
 		} catch (Exception e) {
-			System.out.println("No Alert message on Sensor count difference while mapping sensors");
+			WebElement Yes_btn = driver.findElementByAccessibilityId("Button1");
+			Thread.sleep(1000);
+			clickOn(Yes_btn);
+			Thread.sleep(5000);	
 		}
 		Thread.sleep(2000);	
 		return new ProgramLoggersPage();

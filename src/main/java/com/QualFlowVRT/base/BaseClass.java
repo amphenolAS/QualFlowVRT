@@ -8,12 +8,7 @@ package com.QualFlowVRT.base;
 import java.awt.AWTException;
 import java.awt.Robot;
 import java.awt.event.KeyEvent;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 import java.net.MalformedURLException;
 import java.net.URISyntaxException;
 import java.net.URL;
@@ -56,7 +51,7 @@ public class BaseClass {
 			FileInputStream fis = new FileInputStream(System.getProperty("user.dir") + "/config.properties");
 
 			//Below Path will be used while executing scripts from Eclipse IDE.
-			//FileInputStream fis = new FileInputStream(System.getProperty("user.dir") + "/src/test/resources/config.properties");
+//			FileInputStream fis = new FileInputStream(System.getProperty("user.dir") + "/src/test/resources/config.properties");
 			prop.load(fis);
 			
 		} catch (FileNotFoundException e) {
@@ -107,6 +102,13 @@ public class BaseClass {
 		}
 	}
 	
+	public void click_On(WebElement element) {
+		try {
+			checkingElementClickable(element, 4000).click();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
 	//Check Visibility of the Element method
 	public WebElement checkingVisibilityOfElement(WebElement element, long WaitTime) {
 		return new WebDriverWait(driver, WaitTime).until(ExpectedConditions.visibilityOf(element));
@@ -174,6 +176,30 @@ public class BaseClass {
 		return status;
 	}
 	
+	public void waitForElementEnabled(WebElement element) {
+		try {
+			checkingElementClickable(element, 86400);  //86400 for 24 hr
+		} catch (Exception e) {
+			checkingElementClickable(element, 86400); 
+		}
+	}
+	public boolean waitForElementVisible(WebElement element) {
+		boolean status = false;
+		try {
+			status=checkingVisibilityOfElement(element, 86400).isDisplayed();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}			
+		return status;
+	}
+	public void waitForElementLoad(WebElement element, int time)
+	{
+		try {
+			checkingVisibilityOfElement(element, time);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
 	//Very if any check-box Element is checked/slected or Not Method
 	public boolean checkboxSelectStatus(WebElement element) {
 		boolean status = false;
