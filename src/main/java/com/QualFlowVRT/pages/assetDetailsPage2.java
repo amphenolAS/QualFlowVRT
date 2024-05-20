@@ -8,8 +8,11 @@ package com.QualFlowVRT.pages;
 import java.awt.AWTException;
 import java.io.IOException;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+
 import java.util.List;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 
 import com.QualFlowVRT.base.BaseClass;
 import com.QualFlowVRT.utility.TestUtilities;
@@ -78,6 +81,32 @@ public class assetDetailsPage2 extends BaseClass {
 			}
 		}
 	}
+	  
+    //Select the Setup
+    public void select_Setup(String SName)
+    {
+    	List<WebElement> listItem = driver.findElementByAccessibilityId("AssetCyclesGridView").findElements(By.className("ListViewItem"));
+    	clickOn(listItem.get(0));
+    	
+    	Actions act = new Actions(driver);
+    	for(int i=0; i<=listItem.size(); i++)
+    	{
+    		
+    		try
+    		{
+    			WebElement sName = driver.findElementByAccessibilityId("AssetCyclesGridView").findElement(By.name(SName));
+    			if(FetchText(sName).equals(SName))
+    			{
+    				clickOn(sName);
+    				break;
+    				}
+    				
+    		}
+    		catch (Exception e) {
+    			act.sendKeys(Keys.ARROW_DOWN).build().perform();
+			}
+    	} 
+    }
 
 	/*
 	public void Click_SetupName(String SetupName) throws IOException, InterruptedException, AWTException {
@@ -143,11 +172,59 @@ public class assetDetailsPage2 extends BaseClass {
 		WebElement OK_Btn_InSOPBlock = driver.findElementByAccessibilityId("StartQualificationOKButton");
 		clickOn(OK_Btn_InSOPBlock);
 	}
-
+	 public boolean is_PromptQualificationStartDateTimePopup()
+     {
+     	WebElement timePopup = driver.findElementByAccessibilityId("PromptQualificationStartDateTimePopup");
+     	boolean status = false;
+     	try
+     	{
+     		IsElementVisibleStatus(timePopup);
+					status = true;
+     	}
+     	catch (Exception e) {
+				status = false;
+			}
+     	
+     	return status; 
+     }
 	// SOP valid value
-	public SelectBaseStationPage Enter_SOP(String SNum) throws InterruptedException, IOException {
+	public SelectBaseStationPage Enter_SOP(String SNum, String hours, String mins, String secs) throws InterruptedException, IOException {
 		Enter_SOPNum(SNum);
 		StartQual_OKButton();
+		 try
+         {
+          if(is_PromptQualificationStartDateTimePopup()==true)
+          {
+          	Thread.sleep(1000);
+//                	selectReqDate(mon, date, yr);
+          	
+          	WebElement hrs = driver.findElementByAccessibilityId("Hours");
+          	Thread.sleep(1000);
+          	clickOn(hrs);
+          	ClearText(hrs);
+          	enterText(hrs, hours);
+          	
+          	WebElement min = driver.findElementByAccessibilityId("Min");
+          	Thread.sleep(1000);
+          	clickOn(min);
+          	ClearText(min);
+          	enterText(min, mins);
+          	
+  /*        	WebElement sec = driver.findElementByAccessibilityId("Sec");
+          	Thread.sleep(1000);
+          	clickOn(sec);
+          	ClearText(sec);
+          	enterText(sec, secs); */
+          	
+          	WebElement okPopup = driver.findElementByAccessibilityId("PromptQualificationStartPopupOKButton");
+          	Thread.sleep(1000);
+          	clickOn(okPopup);
+          }
+         }
+         catch (Exception e) {
+      	   e.getMessage();
+		}
+		
 		return new SelectBaseStationPage();
 	}
 

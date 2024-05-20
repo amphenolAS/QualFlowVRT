@@ -155,6 +155,7 @@ public class SelectLoggersPage extends BaseClass {
 		if (Is_batteryAlert_displayed) {
 			tu.capture_Screenshot(driver, "SelectLgrPg_LgrLowBatteryAlert", destination);
 			WebElement Yes_btn = driver.findElementByAccessibilityId("Button1");
+			Thread.sleep(2000);
 			clickOn(Yes_btn);
 			//clickNext_MappingSensorBtn();
 			Thread.sleep(2000);

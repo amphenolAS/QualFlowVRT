@@ -129,7 +129,7 @@ public class HitNTrialTests extends BaseClass {
 	}
 
 	// Test Cases
-
+	/*	
 	// QUALIFICATION START-STOP process for a 10 mnt study
 	@Test(groups = {
 			"Regression" }, dataProvider = "QUAL001", dataProviderClass = QualificationUtility.class, 
@@ -137,7 +137,7 @@ public class HitNTrialTests extends BaseClass {
 	public void QUAL001(String RunNo, String UID, String PW, String Aname, String Sname, String BSIP, String SetupSOP,
 			String StudyTimeInMinutes, String StudySaveComment) throws InterruptedException, IOException, AWTException {
 
-		extentTest = extent.startTest("Qualification process flow");
+	extentTest = extent.startTest("Qualification process flow");
 		SoftAssert sa = new SoftAssert();
 		System.out.println("++++++++++++Run # "+RunNo+" Started at "+tu.get_CurrentDateandTimeStamp2("dd-MM-yyyy_HH:mm:ss")+"++++++++++++");
 		//tu.get_CurrentDateandTimeStamp2("dd-MM-yyyy_HH:mm:ss");
@@ -267,7 +267,7 @@ public class HitNTrialTests extends BaseClass {
 		
 		sa.assertAll();
 		
-	}
+	} */
 
 
 /*

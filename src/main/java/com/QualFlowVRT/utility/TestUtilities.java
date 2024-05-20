@@ -240,6 +240,23 @@ public class TestUtilities extends BaseClass {
 		FileUtils.copyFile(screenShot, new File(destination));
 
 	}
+
+	// Click the Yes button of the popup message
+	public void click_YesBtn_popup() throws InterruptedException {
+		WebElement Yes_Btn = driver.findElementByAccessibilityId("Button1");
+		
+		try
+		{
+			Thread.sleep(1000);
+			clickOn(Yes_Btn);
+		}
+		catch (Exception e) {
+			Yes_Btn = driver.findElementByAccessibilityId("Button1");
+			Thread.sleep(1000);
+			clickOn(Yes_Btn);
+		}
+		
+	}
 	
 	//Generic method to Capture Screenshot and copy it to some targeted location
 	public void capture_Screenshot(WebDriver driver, String screenshotName, String destination) throws IOException {
@@ -319,7 +336,20 @@ public class TestUtilities extends BaseClass {
 		FileUtils.copyFile(source, finalDestination);
 		return destination;
 	}	
-
+	public static String getScreenshot(WebDriver driver, String screenshotName) throws IOException {
+		String dateName = new SimpleDateFormat("yyyy_MM_dd_hhmmss").format(new Date());
+		TakesScreenshot ts = (TakesScreenshot) driver;
+		File source = ts.getScreenshotAs(OutputType.FILE);
+		// after execution, you could see a folder "PassTestsScreenshots"
+		// under src folder
+		String destination = System.getProperty("user.dir") + "\\SelectLoggers\\" + screenshotName + "_" + dateName + ".png";
+		
+//		String destination = System.getProperty("user.dir") + "\\src\\test\\resources\\SelectLogger_Count\\" + screenshotName + "_" + dateName
+//				+ ".png";
+		File finalDestination = new File(destination);
+		FileUtils.copyFile(source, finalDestination);
+		return destination;
+	}	
 	// Upload Documents method
 	public void uploadDoc(String filename) throws AWTException, IOException, InterruptedException {
 
@@ -446,7 +476,49 @@ public class TestUtilities extends BaseClass {
 			System.out.println("cant create a folder");
 		}
 	}
-	
+	public String creating_Foler(String path)
+	{
+//		String filePath = System.getProperty("user.home")+"\\Documents\\SyncIn";
+			//String filePath = "C:\\Users\\Vijay.Jyothula\\Documents\\SyncIn";
+			
+		        File folder = new File(path);
+		        String folderPath = "" ;
+		       if(!folder.exists())
+		       {
+		    	   folder.mkdir();
+		       }
+		        
+		       else//(folder.exists())
+		        {
+		        	//tu.DeleteFiles(System.getProperty("user.home")+"\\Documents\\SyncIn");
+		        	folder.delete();
+		        }
+		        if(!folder.exists())
+		        {
+		        	folder.mkdirs();
+		        }
+		        folderPath = folder.getAbsolutePath();
+		      
+		        return folderPath;
+		
+	}
+	// Create a Folder/Directory in target location
+	public void Copy_FolderFromOneDirectoryToANother(String SrcLocation, String DestnLocation) throws InterruptedException {		
+		create_Folder(DestnLocation);
+		String source = SrcLocation;
+		File srcDir = new File(source);
+
+		String destination = DestnLocation;
+		File destDir = new File(destination);
+
+		try {
+		    FileUtils.copyDirectory(srcDir, destDir);
+		    Thread.sleep(5000);
+		    System.out.println("Copy DataFiles Done");
+		} catch (IOException e) {
+		    e.printStackTrace();
+		}
+	}
 	//program to find IP address of your computer
 		public String system_IPadress() throws UnknownHostException {
 		    InetAddress localhost = InetAddress.getLocalHost();

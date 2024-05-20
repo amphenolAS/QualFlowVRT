@@ -1,6 +1,8 @@
 package com.QualFlowVRT.pages;
 
 import java.io.IOException;
+import java.util.List;
+
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
@@ -18,7 +20,7 @@ public class QualificationPage extends BaseClass {
 	private void initializeEelements() {
 
 		// qualification = driver.findElementByAccessibilityId("qualification");
-		Start_qual = driver.findElementByAccessibilityId("btnStartQual");
+	//	Start_qual = driver.findElementByAccessibilityId("btnStartQual");
 
 	}
 
@@ -124,9 +126,79 @@ public class QualificationPage extends BaseClass {
 		return new ReadLoggersPage();
 
 	}
-
+	public boolean is_StopQualBtnEnabled()
+	{
+		WebElement Stop_qual = driver.findElementByAccessibilityId("btnUserEvents");//btnUserEvents PART_ScrollViewer btnStopQual
+		
+		    	boolean status = false;
+		    	
+		    	try
+		    	{
+		    		waitForElementEnabled(Stop_qual);
+		    		status = true;
+		    	}
+		    	catch (Exception e) {
+					status = false;
+				}
+		    	return status;
+	
+	}
+	public void waitForStopQualBtnEabled()
+	{
+		WebElement Stop_qual = driver.findElementByAccessibilityId("btnUserEvents");
+		try
+    	{
+    		waitForElementEnabled(Stop_qual);
+    	}
+    	catch (Exception e) {
+			e.getMessage();
+		}
+	}
+/*	 public void waitForStopQualBtnEabled() throws InterruptedException
+	    {
+	    	while(is_StopQualBtnEnabled() == true)
+	    	{
+	    	if(is_StopQualBtnEnabled() == false)
+	    	{
+	    		break;
+	    	}
+	    	} 
+	    
+	    } */
+	    public void waitForDisplayMsgVisible()
+	    {
+	    	try
+	    	{
+	    		WebElement deleteBtn = driver.findElementByAccessibilityId("displayMessageTextBlock");
+	    		Thread.sleep(3000);
+	    		waitForElementVisible(deleteBtn);
+	    	}
+	    	catch (Exception e) {
+				e.printStackTrace();
+			}
+	    }
+	  public void waitForStatusPageVisible()
+	    {
+	    	
+	    	try
+	    	{
+	    		WebElement statusPage = driver.findElementByAccessibilityId("LiveLoggerStatusPageTitle");
+	    		Thread.sleep(3000);
+	    		waitForElementVisible(statusPage);
+	    	}
+	    	catch (Exception e) {
+				e.printStackTrace();
+			}
+	    }
+	 public String get_SetupName()
+	    {
+	    	WebElement text = driver.findElementByAccessibilityId("SetUpName1");
+	    	return FetchText(text);
+	    }
+	
 	// Method to Start Qualification
 	public void click_Start_qualbtn() throws InterruptedException {
+		WebElement Start_qual = driver.findElementByAccessibilityId("btnStartQual");
 		clickOn(Start_qual);
 		Thread.sleep(2000);
 	}
