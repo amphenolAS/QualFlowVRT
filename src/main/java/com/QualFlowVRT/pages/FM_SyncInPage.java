@@ -120,7 +120,7 @@ public class FM_SyncInPage extends BaseClass{
 		clickOn(SyncInBrowseBtn);
 		Thread.sleep(3000);
 		// switch to the file upload window
-		WebElement alert = driver.switchTo().activeElement();
+		WebElement alert = driver.switchTo().activeElement();  
 		Thread.sleep(3000);
 		
 //		String fp2 = System.getProperty("user.dir") +  "\\src\\test\\resources\\TestData\\" + pathname;
