@@ -48,10 +48,10 @@ public class BaseClass {
 			prop = new Properties();
 			//Below Path will be used while creating an Jar/exe file where the config file will be 
 			//placed present in the jar.exe path location.
-			FileInputStream fis = new FileInputStream(System.getProperty("user.dir") + "/config.properties");
+			//FileInputStream fis = new FileInputStream(System.getProperty("user.dir") + "/config.properties");
 
 			//Below Path will be used while executing scripts from Eclipse IDE.
-//			FileInputStream fis = new FileInputStream(System.getProperty("user.dir") + "/src/test/resources/config.properties");
+			FileInputStream fis = new FileInputStream(System.getProperty("user.dir") + "/src/test/resources/config.properties");
 			prop.load(fis);
 			
 		} catch (FileNotFoundException e) {
@@ -221,9 +221,11 @@ public class BaseClass {
 		if (LgInPopup.isDisplayed()) {
 			LgInUID.sendKeys(UN);
 			LgInPW.sendKeys(PW);
+			System.out.println("Password:"+PW);
 			LgInOK.click();
 			Thread.sleep(1000);
-		}		
+		}	
+
 	}
 	
 	//Close the App any time using the Top right Close button 

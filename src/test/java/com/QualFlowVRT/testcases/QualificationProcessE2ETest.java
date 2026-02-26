@@ -94,6 +94,7 @@ public class QualificationProcessE2ETest extends BaseClass{
 		MainHubPage = assetHubPage.click_BackBtn();	
 		FileManagementPage = MainHubPage.ClickFileManagementTitle();
 		FM_SyncInPage = FileManagementPage.ClickSyncInBtn_SyncinPage(getUID("adminFull"), getPW("adminFull"));
+		//FM_SyncInPage = FileManagementPage.ClickSyncInBtn_SyncinPage("1","111111");
 		FM_SyncInPage.enter_Filepath("syncin");
 		FM_SyncInPage.unSelect_FilterBtn();
 		SyncInAssetListPage = FM_SyncInPage.click_SyncInOK_btn();
