@@ -31,7 +31,7 @@ public class testRunner {
 
 		testng = new TestNG();
 		//testng.setTestClasses(new Class[] {HitNTrialTests.class});
-		testng.setTestClasses(new Class[] {QualificationProcessE2ETest.class});
+		testng.setTestClasses(new Class[] {QualificationProcessTest.class});
 
 		testng.run();			
 	}

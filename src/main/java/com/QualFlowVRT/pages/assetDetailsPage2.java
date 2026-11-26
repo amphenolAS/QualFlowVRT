@@ -6,6 +6,7 @@
 package com.QualFlowVRT.pages;
 
 import java.awt.AWTException;
+
 import java.io.IOException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -16,6 +17,7 @@ import org.openqa.selenium.Keys;
 
 import com.QualFlowVRT.base.BaseClass;
 import com.QualFlowVRT.utility.TestUtilities;
+
 
 public class assetDetailsPage2 extends BaseClass {
 
@@ -56,7 +58,13 @@ public class assetDetailsPage2 extends BaseClass {
 		clickOn(Asset_SetupTile);
 		Thread.sleep(2000);
 	}
-	
+	  public int VerCnt()
+      {
+      	WebElement verCnt = driver.findElementByAccessibilityId("VerificationsCountTextBlock");
+      	String value = FetchText(verCnt);
+      	int count = Integer.parseInt(value);
+      	return count;
+      }
 	//Select the target Setup file
 	public void Click_SetupName(String SetupName) throws IOException, InterruptedException, AWTException {
 		
@@ -107,7 +115,12 @@ public class assetDetailsPage2 extends BaseClass {
 			}
     	} 
     }
-
+ // click on Initiate Qual button under Setup tile
+	public SelectVRTPage click_InitiateVerBtn() throws IOException {
+		WebElement InitiateVer_Btn=driver.findElementByAccessibilityId("StartVerificationButton");
+		clickOn(InitiateVer_Btn);
+		return new SelectVRTPage();
+	}
 	/*
 	public void Click_SetupName(String SetupName) throws IOException, InterruptedException, AWTException {
 		Actions ac = new Actions(driver);

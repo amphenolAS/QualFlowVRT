@@ -1,6 +1,7 @@
 package com.QualFlowVRT.pages;
 
 import java.io.IOException;
+
 import java.util.List;
 
 import org.openqa.selenium.By;
@@ -10,6 +11,7 @@ import org.openqa.selenium.interactions.Actions;
 
 import com.QualFlowVRT.base.BaseClass;
 import com.QualFlowVRT.utility.TestUtilities;
+
 
 public class SelectLoggersPage extends BaseClass {
 
@@ -58,7 +60,7 @@ public class SelectLoggersPage extends BaseClass {
 		Thread.sleep(2000);
 		WebElement ForceIdle_Btn_Yes = driver.findElementByAccessibilityId("Button1");
 		clickOn(ForceIdle_Btn_Yes);
-		Thread.sleep(40000);
+		Thread.sleep(50000);
 	}
 
 	// select loggers
@@ -176,5 +178,20 @@ public class SelectLoggersPage extends BaseClass {
 		}
 		return new MappingSensorsPage();
 	}
+	
+	// Click the Mapping sensors button t0 navigate to Mapping sensors page
+			public SensorsInformationPage clickNext_SensorinfoBtn() throws InterruptedException, IOException {
+				clickOn(NextButton);
+				Thread.sleep(1000);
+				try {
+					WebElement Yes_Btn = driver.findElementByAccessibilityId("Button1");
+					Thread.sleep(1000);
+					clickOn(Yes_Btn);
+				}catch(Exception e) {
+					e.getMessage();
+				}
+				Thread.sleep(2000);
+				return new SensorsInformationPage();
+			}
 
 }

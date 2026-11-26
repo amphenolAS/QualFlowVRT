@@ -7,6 +7,7 @@ package com.QualFlowVRT.pages;
 
 import java.io.IOException;
 
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebElement;
@@ -14,6 +15,7 @@ import org.openqa.selenium.WebElement;
 import com.QualFlowVRT.base.BaseClass;
 import com.QualFlowVRT.pages.FileManagementPage;
 import com.QualFlowVRT.pages.LoginPage;
+
 
 public class MainHubPage extends BaseClass {
 
@@ -99,27 +101,14 @@ public class MainHubPage extends BaseClass {
 		Thread.sleep(1000);
 		return new LoginPage();
 	}
-//	public LoginPage UserSignOut() throws InterruptedException, IOException {
-//		clickOn(MainUILoggedinUserName);
-//		Thread.sleep(500);
-//		//WebElement MainUISignOut = driver.findElementByName("Sign out");
-//		WebElement MainUISignOut = driver.findElementByClassName("SignoutButton");
-//	//	Thread.sleep(1000);
-//	//	clickOn(MainUISignOut);
-//		Thread.sleep(500);
-//		
-//		try{
-//			MainUISignOut.click();
-//			return new LoginPage();
-//		  }
-//		  catch(StaleElementReferenceException e){
-//			  MainUISignOut = driver.findElementByClassName("SignoutButton"); 
-//			  MainUISignOut.click();
-//			  return new LoginPage();
-//		  }
-//			
-//		//return new LoginPage();
-//	}
+
+	// Click the Equipment Tile
+	public EquipmentHubPage ClickEquipmentTile() throws InterruptedException, IOException {
+		clickOn(MainUIEquipmentTitle);
+		Thread.sleep(500);
+		return new EquipmentHubPage();
+	}
+	
 
 
 	// Click the Admin Tile

@@ -48,10 +48,10 @@ public class BaseClass {
 			prop = new Properties();
 			//Below Path will be used while creating an Jar/exe file where the config file will be 
 			//placed present in the jar.exe path location.
-			//FileInputStream fis = new FileInputStream(System.getProperty("user.dir") + "/config.properties");
+		FileInputStream fis = new FileInputStream(System.getProperty("user.dir") + "/config.properties");
 
 			//Below Path will be used while executing scripts from Eclipse IDE.
-			FileInputStream fis = new FileInputStream(System.getProperty("user.dir") + "/src/test/resources/config.properties");
+			//FileInputStream fis = new FileInputStream(System.getProperty("user.dir") + "/src/test/resources/config.properties");
 			prop.load(fis);
 			
 		} catch (FileNotFoundException e) {
@@ -212,22 +212,33 @@ public class BaseClass {
 	}
 	
 
-	//Login Popup function to be called where invoked in respective pages 
-	public void UserLoginPopup(String UN, String PW) throws InterruptedException {
-		WebElement LgInPopup = driver.findElementByName("Enter User Credentials");
-		WebElement LgInUID = driver.findElementByAccessibilityId("UserIdTextBox");
-		WebElement LgInPW = driver.findElementByAccessibilityId("PasswordTextBox");
-		WebElement LgInOK = driver.findElementByAccessibilityId("ValidateUserOK");
-		if (LgInPopup.isDisplayed()) {
-			LgInUID.sendKeys(UN);
-			LgInPW.sendKeys(PW);
-			System.out.println("Password:"+PW);
-			LgInOK.click();
-			Thread.sleep(1000);
-		}	
-
-	}
 	
+	
+	//Login Popup function to be called where invoked in respective pages 
+		public void UserLoginPopup(String UN, String PW) throws InterruptedException {
+			WebElement LgInPopup = driver.findElementByName("Enter User Credentials");
+			WebElement LgInUID = driver.findElementByAccessibilityId("UserIdTextBox");
+			WebElement LgInPW = driver.findElementByAccessibilityId("PasswordTextBox");
+			WebElement LgInOK = driver.findElementByAccessibilityId("ValidateUserOK");
+			WebElement LoginComments=driver.findElementByAccessibilityId("UserCommentTextBox");
+			
+			if (LgInPopup.isDisplayed()) {
+				Thread.sleep(3000);
+			
+					LgInUID.click();
+					LgInUID.sendKeys(UN);
+				
+				//LgInUID.sendKeys(UN);
+					LgInPW.click();
+					Thread.sleep(2000);
+				LgInPW.sendKeys(PW);
+				Thread.sleep(500);
+				LoginComments.sendKeys("NA");
+				LgInOK.click();
+				Thread.sleep(1000);
+			}		
+		}
+			
 	//Close the App any time using the Top right Close button 
 	public void AppClose() throws InterruptedException, AWTException {
 		Robot r = new Robot();

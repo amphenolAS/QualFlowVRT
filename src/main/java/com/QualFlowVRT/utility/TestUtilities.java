@@ -563,4 +563,10 @@ public class TestUtilities extends BaseClass {
 	}
 	
 
+	// Click the No button of the popup message
+	public void click_NOBtn_popup() {
+		WebElement No_Btn = driver.findElementByAccessibilityId("Button0");
+		clickOn(No_Btn);
+	}
+
 }
