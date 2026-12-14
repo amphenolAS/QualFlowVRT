@@ -44,7 +44,7 @@ public class BaseClass {
 
 	//Calling Constructor method
 	public BaseClass() throws IOException {
-		try {
+		try {     //
 			prop = new Properties();
 			//Below Path will be used while creating an Jar/exe file where the config file will be 
 			//placed present in the jar.exe path location.
