@@ -122,8 +122,8 @@ public class FM_SyncInPage extends BaseClass{
 		// switch to the file upload window
 		WebElement alert = driver.switchTo().activeElement();  
 		Thread.sleep(3000);
-		
-//		String fp2 = System.getProperty("user.dir") +  "\\src\\test\\resources\\TestData\\" + pathname;
+		//Eclipse
+	//String fp2 = System.getProperty("user.dir") +  "\\src\\test\\resources\\TestData\\" + pathname;
 		//System.out.println(fp2);
 
 		//placed present in the jar.exe path location.

@@ -240,6 +240,25 @@ public class TestUtilities extends BaseClass {
 		FileUtils.copyFile(screenShot, new File(destination));
 
 	}
+	// Click the OK button of the popup message
+	public void click_OK_popup() throws InterruptedException {
+	//	if (IsElementVisibleStatus(driver.findElementByAccessibilityId("Popup Window"))) {
+	//	WebElement Ok_Btn = driver.findElementByAccessibilityId("Button0");
+		try
+		{
+			WebElement Ok_Btn = driver.findElementByAccessibilityId("Button0");
+			Thread.sleep(2000);
+			clickOn(Ok_Btn);
+			Thread.sleep(1000);
+		}
+		catch (Exception e) {
+			WebElement Ok_Btn1 = driver.findElementByAccessibilityId("Button0");
+			Thread.sleep(2000);
+			clickOn(Ok_Btn1);
+			Thread.sleep(1000);
+		}
+		
+	}
 
 	// Click the Yes button of the popup message
 	public void click_YesBtn_popup() throws InterruptedException {
@@ -543,5 +562,11 @@ public class TestUtilities extends BaseClass {
 		return SWVersionText;
 	}
 	
+
+	// Click the No button of the popup message
+	public void click_NOBtn_popup() {
+		WebElement No_Btn = driver.findElementByAccessibilityId("Button0");
+		clickOn(No_Btn);
+	}
 
 }

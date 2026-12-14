@@ -372,6 +372,14 @@ public class SyncInAssetListPage  extends BaseClass{
 		}
 		return status;
 	}
+	
+	public void click_YesBtn_popup() throws InterruptedException {
+		WebElement Yes_Btn = driver.findElementByAccessibilityId("Button1");
+		
+		
+			Thread.sleep(2000);
+			clickOn(Yes_Btn);
+	}
 	//All Asset path visibility checking
 	public boolean assets_PathVisible()
 	{

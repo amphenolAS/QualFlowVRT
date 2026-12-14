@@ -2,12 +2,12 @@
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 <suite name="LoginTestSuite">
 	<listeners>		
-		<listener class-name="com.vrt.Listners.ExtentReporterNG" ></listener>
-		<listener class-name="com.vrt.Listners.RetryTransformer" ></listener>
+		<listener class-name="com.QualFlowVRT.Listners.ExtentReporterNG" ></listener>
+		<listener class-name="com.QualFlowVRT.Listners.RetryTransformer" ></listener>
 	</listeners>
   <test thread-count="5" name="Login">
     <classes>
-    			<class name="com.vrt.testcases.LoginTest"></class>
+    			<class name="com.QualFlowVRT.testcases.QualificationProcessTest"></class>
     
     </classes>
   </test> <!-- assetDetailsTestSanity -->

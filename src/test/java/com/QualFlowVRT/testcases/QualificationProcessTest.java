@@ -3,6 +3,8 @@ package com.QualFlowVRT.testcases;
 import java.awt.AWTException;
 import java.io.IOException;
 import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.concurrent.TimeUnit;
 
 import org.testng.ITestResult;
@@ -73,13 +75,15 @@ public class QualificationProcessTest extends BaseClass {
 	@BeforeClass
 	public void PreSetup() throws InterruptedException, IOException, ParseException, AWTException {
 
+		String timeStamp = new SimpleDateFormat("dd-MMM-yyyy_HH-mm-ss").format(new Date());
+		//Add timestamp to the extent report name to avoid overwri
 		//extent = new ExtentReports(System.getProperty("user.dir") + "/test-output/ER_" + "QualificationProcessTest" + ".html", true);
-		extent = new ExtentReports(System.getProperty("user.dir") + "/test-output/ER_" + "VRT_QualificationTest" + ".html", true);
+		extent = new ExtentReports(System.getProperty("user.dir") + "/test-output/ER_" + "10SecSR" +timeStamp+ ".html", true);
 		//extent = new ExtentReports(System.getProperty("user.dir") + "/test-output/ER_" + "Qualification_STOPTest" + ".html", true);
 		extent.addSystemInfo("TestSuiteName", "QualificationStartTest");
 		extent.addSystemInfo("BS Firmware Version", prop.getProperty("BS_Version"));
 		extent.addSystemInfo("Lgr Firmware Version", prop.getProperty("Lgr_Version"));
-		//		extent.addSystemInfo("Software Version", prop.getProperty("ScriptVersion"));
+		extent.addSystemInfo("Software Version", prop.getProperty("ScriptVersion"));
 		extent.addSystemInfo("User Name", prop.getProperty("User_Name1"));
 		//System.out.println("Qualification Process Test is in Progress..");
 		System.out.println("Qualification START Test is in Progress..");
@@ -91,7 +95,7 @@ public class QualificationProcessTest extends BaseClass {
 		extent.addSystemInfo("VRT Software Version", LoginPage.get_SWVersion_About_Text());
 
 		MainHubPage = LoginPage.Login(getUID("adminFull"), getPW("adminFull"));
-		assetHubPage = MainHubPage.Click_AssetTile2();
+	assetHubPage = MainHubPage.Click_AssetTile2();
 		
 		if(!assetHubPage.is_AssetDisplayed("Asset01"))
 		{
@@ -114,7 +118,7 @@ public class QualificationProcessTest extends BaseClass {
 			Thread.sleep(3000);
 			AppClose();
 			Thread.sleep(3000); 
-		}  
+		} 
 	}
 
 	// @AfterClass-All the tests are conducted
@@ -160,7 +164,7 @@ public class QualificationProcessTest extends BaseClass {
 
 	// Qualification Cases
 	// QUALIFICATION START-STOP process for a 10 mnt study
-	@Test(priority = 1, dataProvider = "QUAL001", dataProviderClass = QualificationUtility.class)
+	@Test(priority = 1, dataProvider = "Manual", dataProviderClass = QualificationUtility.class)
 	public void QUAL001(String RunNo,String UID,String  PW, String Aname, String Sname, String BSIP, String SetupSOP, 
 			String StartQual_Hours, String StartQual_Min, String StartQual_Sec, String StudyTimeInMinutes, String StudySaveComment) throws InterruptedException, IOException, AWTException {
 
@@ -197,11 +201,11 @@ public class QualificationProcessTest extends BaseClass {
 		Thread.sleep(1000);
 		assetDetailsPage2.click_InitiateQualBtn();
 		SelectBaseStationPage = assetDetailsPage2.Enter_SOP(SetupSOP, StartQual_Hours, StartQual_Min, StartQual_Sec);
-		Thread.sleep(20000);
+		Thread.sleep(8000);
 		SelectBaseStationPage.Enter_BS_IPAddress(BSIP);
 		Thread.sleep(2000);
 		SelectBaseStationPage.Enter_Add_btn();
-		Thread.sleep(8000);
+		Thread.sleep(6000);
 		SelectBaseStationPage.click_BaseStation(BSIP);
 		Thread.sleep(2000); 
 		SelectLoggersPage = SelectBaseStationPage.Click_ConnectBtn();   
@@ -209,10 +213,13 @@ public class QualificationProcessTest extends BaseClass {
 		Thread.sleep(3000);
 		//Conduct Force Idle Operation
 		SelectLoggersPage.click_SelectAllLoggers_Btn();
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		SelectLoggersPage.click_ForceIdle_Btn();
 		System.out.println("Force Idle Operation completed...");
+		Thread.sleep(3000);
 		SelectLoggersPage.click_SelectAllLoggers_Btn();
+		Thread.sleep(1000);
+		tu.getScreenshot(driver, "Loggers_count");
 		SelectLoggersPage.clickNext_MappingSensorBtn();
 
 		try {
@@ -229,9 +236,12 @@ public class QualificationProcessTest extends BaseClass {
 		MappingSensorsPage.sensorAutoMao_operation();
 		Thread.sleep(5000);
 		ProgramLoggersPage = MappingSensorsPage.click_NextButton_withUnmappedSensors();
-		Thread.sleep(2000);
+		Thread.sleep(3000);
+		tu.getScreenshot(driver, "Program Loggers Screen");
 		System.out.println("Moved to Program loggers screen...");
 		QualificationPage = ProgramLoggersPage.click_nextbtn(FPath2);
+		Thread.sleep(1000);
+		tu.getScreenshot(driver, "Qualification Page");
 		System.out.println("Moved to Qualification Page...");
 		
 /*		String caseNo = QualificationPage.get_SetupName();
@@ -239,6 +249,7 @@ public class QualificationProcessTest extends BaseClass {
 		if(caseNo.equalsIgnoreCase("Case01"))
 		{
 		*/
+		Thread.sleep(3000);
 		QualificationPage.click_Start_qualbtn();
 		UserLoginPopup(UID, PW);
 		System.out.println("Qualification Study Started at "+tu.get_CurrentDateandTimeStamp2("dd-MM-yyyy_HH:mm:ss")+"++++++++++++");
@@ -252,16 +263,19 @@ public class QualificationProcessTest extends BaseClass {
 		// Method to Convert study wait time from String to integer and then to seconds
 		// This time is the STudy time wait period
 		int TimeInput = Integer.parseInt(StudyTimeInMinutes);
+		System.out.println("Time taken:"+TimeInput);
 		TimeUnit.MINUTES.sleep(TimeInput);
 
 		System.out.println("Clicking the QUal Stop Button");		
 		QualificationPage.click_Stop_qualbtn();
 		UserLoginPopup(UID, PW);
 		System.out.println("Qualification Study Stopped at "+tu.get_CurrentDateandTimeStamp2("dd-MM-yyyy_HH:mm:ss")+"++++++++++++");
-		System.out.println("Check for the logger status pop and move to Read Logger Page");		
+		System.out.println("Check for the logger status pop and move to Read Logger Page");	
+		Thread.sleep(1000);
+		tu.getScreenshot(driver, "Read Loggers Page");
 		ReadLoggersPage = QualificationPage.handle_lgrStatusPopup_QualSTop(FPath2);
-		
-		ReadLoggersPage.click_SaveSTudybtn(FPath2);
+	
+		ReadLoggersPage.click_SaveStudybutton(FPath2);
 		UserLoginPopup(UID, PW);
 
 		MainHubPage = ReadLoggersPage.click_okAndEnterComment(StudySaveComment, UID, PW, FPath2);

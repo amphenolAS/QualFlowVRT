@@ -148,6 +148,65 @@ public class ReadLoggersPage extends BaseClass {
 		}
 	}
 	
+	//Click the Qualification button to move to Qual page  after all loggers are programmed
+	public void click_SaveStudybutton(String destination) throws IOException, InterruptedException {
+
+	    System.out.println("Save Study button enable state1: " + SaveStudyBtnEnabled_status());
+
+	    int maxWaitSeconds = 60;     // ✅ Prevent long wait (key fix)
+	    int pollIntervalMs = 1500;   // ✅ Faster polling
+	    int elapsed = 0;
+
+	    while (elapsed < maxWaitSeconds * 1000) {
+
+	        boolean isEnabled = false;
+
+	        try {
+	            isEnabled = SaveStudyBtnEnabled_status();
+	        } catch (Exception e) {
+	            System.out.println("Error checking Save Study button state");
+	        }
+
+	        // ✅ Click immediately when enabled
+	        if (isEnabled) {
+	            System.out.println("✅ Save Study button enabled. Clicking...");
+	            clickOn(driver.findElementByAccessibilityId("NextButton"));
+	            Thread.sleep(1500); // small stability wait
+	            return;
+	        }
+
+	        System.out.println("Save Study button still disabled...");
+
+	        // ✅ Handle popups (non-blocking)
+	        try {
+	            click_ContinuewithMissingSample(destination);
+	        } catch (Exception e) {
+	            System.out.println("Missing Samples alert not displayed");
+	        }
+
+	        try {
+	            click_ExcludeLoggers(destination);
+	        } catch (Exception e) {
+	            System.out.println("Exclude Loggers alert not displayed");
+	        }
+
+	        try {
+	            WebElement alertMsg = driver.findElementByAccessibilityId("Button0");
+	            click_On(alertMsg);
+	        } catch (Exception e) {
+	            // Ignore if not present
+	        }
+
+	        Thread.sleep(pollIntervalMs);
+	        elapsed += pollIntervalMs;
+	    }
+
+	    // ✅ Hard stop (prevents 8–10 min wait)
+	    throw new RuntimeException("❌ Save Study button not enabled within 60 seconds");
+
+	}
+	
+	
 	
 	//Click ContinuewithMissingSample_Btn in the Missing sample alert message if displayed in Read Loggers page
 	public void click_ContinuewithMissingSample(String destination) throws InterruptedException, IOException {

@@ -21,11 +21,11 @@ public class QualificationUtility extends BaseClass {
 
 	// Read TestData from the Excel sheet
 	//Below Path will be used while executing scripts from Eclipse IDE.
-//	public static String TestData_sheetPath = System.getProperty("user.dir") + "/src/test/resources/TestData/" + "QualProcessTestData.xlsx";
+//public static String TestData_sheetPath = System.getProperty("user.dir") + "/src/test/resources/TestData/" + "QualProcessTestData.xlsx";
 	
 	//Below Path will be used whle creating an Jar/exe file where the config file will be 
 	//placed present in the jar.exe path location.
-	public static String TestData_sheetPath = System.getProperty("user.dir") + "/QualProcessTestData.xlsx";
+ public static String TestData_sheetPath = System.getProperty("user.dir") + "/QualProcessTestData.xlsx";
 	
 
 
@@ -62,12 +62,18 @@ public class QualificationUtility extends BaseClass {
 		return data;
 	}
 
+	
 	// Data Providers
 
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 	// ADMIN module related Test Data reference
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
+	@DataProvider(name = "QualManual") 
+	public static Object[][] QualManual() {
+		String sheetName = "QualManual";
+		Object[][] data = getTestData(sheetName);
+		return data;
+	}
 	@DataProvider(name = "QUAL001") 
 	public static Object[][] QUAL001() {
 		String sheetName = "Qual1";
@@ -97,6 +103,18 @@ public class QualificationUtility extends BaseClass {
 	@DataProvider(name = "QUAL005") 
 	public static Object[][] QUAL005() {
 		String sheetName = "Qual5";
+		Object[][] data = getTestData(sheetName);
+		return data;
+	}
+	@DataProvider(name = "Manual") 
+	public static Object[][] Manual() {
+		String sheetName = "Manual";
+		Object[][] data = getTestData(sheetName);
+		return data;
+	}
+	@DataProvider(name = "Verification") 
+	public static Object[][] Verification() {
+		String sheetName = "Verification";
 		Object[][] data = getTestData(sheetName);
 		return data;
 	}

@@ -7,6 +7,7 @@ package com.QualFlowVRT.pages;
 
 import java.io.IOException;
 
+
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
@@ -175,6 +176,22 @@ public class LoginPage extends BaseClass {
 		clickOn(MainLoginCnclBtn);
 	}
 
+	//DatabaseConfigButton
+	
+	public Database_configPage DefaultLogin1() throws InterruptedException, IOException {
+		Thread.sleep(500);
+		MainLoginUID.click();
+		Thread.sleep(500);
+		MainLoginUID.sendKeys("Kaye");
+		Thread.sleep(500);
+		MainLoginPW.click();
+		Thread.sleep(500);
+		MainLoginPW.sendKeys("411");
+		MainLoginBtn.click();
+		Thread.sleep(2000);
+	
+		return new Database_configPage();
+	}
 	// ChangeNewPW Operation...")
 	public MainHubPage ChangeNewPW(String UID, String PW, String NPW) throws InterruptedException, IOException {
 		EnterUserID(UID);

@@ -1,14 +1,15 @@
 /**
- * @author ruchika.behura
- *
- */
+* @author ruchika.behura
+*
+*/
 
 package com.QualFlowVRT.pages;
 
 import java.awt.AWTException;
 import java.awt.Robot;
-import java.awt.event.KeyEvent;
+import java.io.File;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.List;
 
 import org.openqa.selenium.By;
@@ -19,7 +20,10 @@ import org.openqa.selenium.interactions.Actions;
 import com.QualFlowVRT.base.BaseClass;
 import com.QualFlowVRT.utility.TestUtilities;
 
-import org.openqa.selenium.JavascriptExecutor;
+import java.awt.event.KeyEvent;
+
+
+
 
 public class UserManagementPage extends BaseClass {
 
@@ -39,22 +43,25 @@ public class UserManagementPage extends BaseClass {
 	WebElement EmailUMField = null;
 	WebElement DeleteUMBtn = null;
 	WebElement UMAssetPriv = null;
-	WebElement UMSetupPriv = null;
-	WebElement UMQualPriv = null;
-	WebElement UMCalPriv = null;
+	WebElement CreateSetupPriv = null;
+	WebElement EditSetupPriv = null;
+	WebElement DeleteSetup = null;
+	WebElement RunVerification = null;
 	WebElement SaveUMBtn = null;
-	WebElement CancelUMBtn = null;
-	WebElement AdminPriv = null;
-	WebElement CreaeteEditAssetPriv = null;
-	WebElement CreaeteEditSetupPriv = null;
-	WebElement CreaeteEditEquipPriv = null;
+	WebElement AdminUMPriv = null;
+	WebElement AdminPolicyPriv = null;
+	WebElement AdminPreferencePriv = null;
+	WebElement AdminHWMaintenancePriv = null;
+	WebElement CreateAssetPriv = null;
+	WebElement EditAssetPriv = null;
+	WebElement DeleteAssets = null;
+	WebElement CreateEquipPriv = null;
+	WebElement EditEquipPriv = null;
+	WebElement DeleteEquipment = null;
 	WebElement CreateReports = null;
 	WebElement CreatePassFailTemplate = null;
 	WebElement AuditTrail = null;
 	WebElement RunQualification = null;
-	WebElement DeleteAssets = null;
-	WebElement DeleteSetup = null;
-	WebElement DeleteEquipment = null;
 	WebElement DeleteStudyFiles = null;
 	WebElement EditPassFailTemplate = null;
 	WebElement RunCalibration = null;
@@ -63,9 +70,12 @@ public class UserManagementPage extends BaseClass {
 	WebElement ManualSync = null;
 	WebElement CameraAccess = null;
 	WebElement DeletePassFailTemplate = null;
+	WebElement ChangeConsoleTime = null;
 	WebElement DisableCheckbox = null;
 	WebElement UsersListButton = null;
 	WebElement UMImgBtn = null;
+	WebElement UserManagementTab = null;
+	//List<WebElement> Combobx = null;
 
 	private void initElements() {
 		// UserManagement Page Element definition
@@ -75,47 +85,60 @@ public class UserManagementPage extends BaseClass {
 		NewUserUMBtn = driver.findElementByAccessibilityId("NewUserButton");
 		UNUMField = driver.findElementByAccessibilityId("NameTextBox");
 		UserIDUMField = driver.findElementByAccessibilityId("UserIDTextBox");
-		PWUMField = driver.findElementByAccessibilityId("PasswordTextBox");
+		PWUMField = driver.findElementByAccessibilityId("UMCPasswordTextBox");
 		ConPWUMField = driver.findElementByAccessibilityId("ConfirmPasswordTextBox");
 		TitleUMField = driver.findElementByAccessibilityId("EditableTextBox");
 		UserTypeUMDropDown = driver.findElementByAccessibilityId("UserTypeComboBox");
+		//Combobx = driver.findElementsByAccessibilityId("UserTypeComboBox");
 		PhoneUMField = driver.findElementByAccessibilityId("PhoneTextBox");
 		EmailUMField = driver.findElementByAccessibilityId("EmailTextBox");
 		DeleteUMBtn = driver.findElementByName("Delete");
 		UMImgBtn = driver.findElementByAccessibilityId("UserImage");
-		UMAssetPriv = driver.findElementByAccessibilityId("AssetsPrivlegesCheckBox");
-		UMSetupPriv = driver.findElementByAccessibilityId("SetupCreationCheckBox");
-		UMQualPriv = driver.findElementByAccessibilityId("QualificationExecutionCheckBox");
-		UMCalPriv = driver.findElementByAccessibilityId("CalibrationExecutionCheckBox");
 		SaveUMBtn = driver.findElementByAccessibilityId("SaveButton");
-		CancelUMBtn = driver.findElementByName("Cancel");
+		//CancelUMBtn = driver.findElementByName("CancelButton");
+		UsersListButton = driver.findElementByAccessibilityId("PrintUsersListButton");
+		DisableCheckbox = driver.findElementByAccessibilityId("DisableUserCheckBox");
 
-		// User Privilege element definition
-		AdminPriv = driver.findElementByAccessibilityId("AdminCheckBox");
-		CreaeteEditAssetPriv = driver.findElementByAccessibilityId("AssetsPrivlegesCheckBox");
-		CreaeteEditSetupPriv = driver.findElementByAccessibilityId("SetupCreationCheckBox");
-		CreaeteEditEquipPriv = driver.findElementByAccessibilityId("EquipmentPrivlegesCheckBox");
+		
+		
+		// User Privilege element definition for Admin
+		
+		AdminUMPriv = driver.findElementByAccessibilityId("AdminCheckBox");
+		AdminPolicyPriv = driver.findElementByAccessibilityId("PoliciesCheckBox");
+		AdminPreferencePriv = driver.findElementByAccessibilityId("PreferencesCheckBox");
+		AdminHWMaintenancePriv = driver.findElementByAccessibilityId("HardwareMaintenanceCheckBox");
+		
+		CreateAssetPriv = driver.findElementByAccessibilityId("AssetsPrivlegesCheckBox");
+		EditAssetPriv = driver.findElementByAccessibilityId("ModifyAssetsPrivlegesCheckBox");
+		
+		CreateSetupPriv = driver.findElementByAccessibilityId("SetupCreationCheckBox");
+		EditSetupPriv = driver.findElementByAccessibilityId("ModifySetupCheckBox");
+		DeleteSetup = driver.findElementByAccessibilityId("SetupDeleteCheckBox");
+		
+		CreateEquipPriv = driver.findElementByAccessibilityId("EquipmentPrivlegesCheckBox");
+		EditEquipPriv = driver.findElementByAccessibilityId("ModifyEquipmentPrivlegesCheckBox");
+		DeleteEquipment = driver.findElementByAccessibilityId("EquipmentDeleteCheckBox");
+		
 		CreateReports = driver.findElementByAccessibilityId("CreateReportsCheckBox");
 		CreatePassFailTemplate = driver.findElementByAccessibilityId("CreateTemplateCheckBox");
 		AuditTrail = driver.findElementByAccessibilityId("AuditViewPrintCheckBox");
+		
 		RunQualification = driver.findElementByAccessibilityId("QualificationExecutionCheckBox");
+		RunCalibration = driver.findElementByAccessibilityId("CalibrationExecutionCheckBox");
+		RunVerification = driver.findElementByAccessibilityId("RunVerificationCheckBox");
 		DeleteAssets = driver.findElementByAccessibilityId("AssetDeleteCheckBox");
-		DeleteSetup = driver.findElementByAccessibilityId("SetupDeleteCheckBox");
-		DeleteEquipment = driver.findElementByAccessibilityId("EquipmentDeleteCheckBox");
 		DeleteStudyFiles = driver.findElementByAccessibilityId("DeleteFilesReportsCheckBox");
 		EditPassFailTemplate = driver.findElementByAccessibilityId("EditTemplateCheckBox");
-		RunCalibration = driver.findElementByAccessibilityId("CalibrationExecutionCheckBox");
 		CopyFilesReports = driver.findElementByAccessibilityId("CopyFilesReportsCheckBox");
 		ArchiveData = driver.findElementByAccessibilityId("ArchiveDataCheckBox");
 		ManualSync = driver.findElementByAccessibilityId("ManualSyncCheckBox");
 		CameraAccess = driver.findElementByAccessibilityId("CamerAccessCheckbox");
 		DeletePassFailTemplate = driver.findElementByAccessibilityId("DeleteTemplateCheckBox");
-		DisableCheckbox = driver.findElementByAccessibilityId("DisableUserCheckBox");
-		UsersListButton = driver.findElementByAccessibilityId("PrintUsersListButton");
-
+		ChangeConsoleTime = driver.findElementByAccessibilityId("ChngConsoleTimeCheckBox");
+		UserManagementTab = driver.findElementByAccessibilityId("UserManagementButton");
 	}
 
-	UserManagementPage() throws IOException {
+	public UserManagementPage() throws IOException {
 		super();
 		initElements();
 	}
@@ -136,34 +159,40 @@ public class UserManagementPage extends BaseClass {
 		EmailUMField = null;
 		DeleteUMBtn = null;
 		UMAssetPriv = null;
-		UMSetupPriv = null;
-		UMQualPriv = null;
-		UMCalPriv = null;
+		CreateSetupPriv = null;
+		EditSetupPriv = null;
+		EditAssetPriv = null;
+		RunCalibration = null;
+		RunVerification = null;
 		SaveUMBtn = null;
-		CancelUMBtn = null;
-		AdminPriv = null;
-		CreaeteEditAssetPriv = null;
-		CreaeteEditSetupPriv = null;
-		CreaeteEditEquipPriv = null;
+		AdminUMPriv = null;
+		AdminPolicyPriv = null;
+		AdminPreferencePriv = null;
+		AdminHWMaintenancePriv = null;	
+		CreateAssetPriv = null;
+		EditAssetPriv = null;
+		DeleteAssets = null;
+		CreateEquipPriv = null;
+		EditEquipPriv = null;
 		CreateReports = null;
 		CreatePassFailTemplate = null;
 		AuditTrail = null;
 		RunQualification = null;
-		DeleteAssets = null;
 		DeleteSetup = null;
 		DeleteEquipment = null;
 		DeleteStudyFiles = null;
 		EditPassFailTemplate = null;
-		RunCalibration = null;
 		CopyFilesReports = null;
 		ArchiveData = null;
 		ManualSync = null;
 		CameraAccess = null;
 		DeletePassFailTemplate = null;
+		ChangeConsoleTime = null;
 		DisableCheckbox = null;
 		UsersListButton = null;
 		UMImgBtn = null;
-
+		UserManagementTab = null;
+		//Combobx = null;
 	}
 
 	/*----------------------
@@ -173,17 +202,8 @@ public class UserManagementPage extends BaseClass {
 	public boolean IsUMscreenDisplayed() {
 		return IsElementEnabledStatus(UMHeaderText);
 	}
-
-	// Check if Preferences tab is Enabled
-	public boolean IsPreferenceTab_Enabled() {
-		return IsElementEnabledStatus(PreferencesHeaderText);
-	}
-
-	// Check if policies tab is Enabled
-	public boolean IspoliciesTab_Enabled() {
-		return IsElementEnabledStatus(PoliciesHeaderText);
-	}
-
+	
+	
 	public boolean IsNewUserBtnPresence() {
 		return IsElementEnabledStatus(NewUserUMBtn);
 	}
@@ -194,10 +214,18 @@ public class UserManagementPage extends BaseClass {
 	}
 
 	// Click NewUser button
-	public void ClickNewUser() {
+	public void ClickNewUser() throws InterruptedException {
+		Thread.sleep(1000);
+		clickOn(NewUserUMBtn);
 		clickOn(NewUserUMBtn);
 	}
 
+	
+	public void click_pageUp() {
+		Actions ac=new Actions(driver);
+		ac.sendKeys(Keys.PAGE_UP).perform();
+
+	}
 	// Enter User Name text
 	public void enterNewUserName(String NewUN) {
 		ClearText(UNUMField);
@@ -244,11 +272,6 @@ public class UserManagementPage extends BaseClass {
 		return IsElementEnabledStatus(EmailUMField);
 	}
 
-	// Verify the Email Field presence...")
-	public boolean PrivillagecheckboxPresence() {
-		return IsElementEnabledStatus(UMAssetPriv);
-	}
-
 	// Fetch User Name text
 	public String GetUserNametext() {
 		return FetchText(UNUMField);
@@ -271,7 +294,7 @@ public class UserManagementPage extends BaseClass {
 		enterText(PWUMField, NewPW);
 	}
 
-	//fetch PW text
+	// fetch PW text
 	public String get_PWField_text() {
 		return FetchText(PWUMField);
 	}
@@ -299,12 +322,32 @@ public class UserManagementPage extends BaseClass {
 		clickOn(TitleUMField);
 	}
 
+	// Fetch list of raw Asset location data as is viewed
+	public String[] getUserTypelist() {
+		clickOn(UserTypeUMDropDown);
+		List<WebElement> Combobxlist = driver.findElementsByClassName("ComboBoxItem");
+
+		String str[] = new String[Combobxlist.size()];
+
+		for (int i = 0; i < Combobxlist.size(); i++) {
+			str[i] = Combobxlist.get(i).getText();
+		}
+
+		//String[] Obtainedlist = removeDuplicateStringinArray(str, "Select");
+		System.out.println(Arrays.toString(str));
+
+		//clickOn(AssetModelTxtBox);
+		System.out.println("---------");
+		return str;
+	}
+	
+	
 	// Select UserType
-	public void select_UserType(String Utype) throws InterruptedException {
+	public  void select_UserType(String Utype) throws InterruptedException {
 		// System.out.println(Utype);
 		clickOn(UserTypeUMDropDown);
 		Thread.sleep(1000);
-		WebElement UMAdministrator1 = driver.findElementByName("System Administrator");
+		WebElement UMAdministrator1 = driver.findElementByName("SystemAdministrator");
 		WebElement UMSupervisor = driver.findElementByName("Supervisor");
 		WebElement UMOperator = driver.findElementByName("Operator");
 		WebElement UMSelect1 = driver.findElementByName("Select");
@@ -326,6 +369,28 @@ public class UserManagementPage extends BaseClass {
 
 	}
 
+	// Select UserType with default credentials
+	public boolean select_UserTypeWithDefaultCredentials(String Utype) throws InterruptedException {
+		boolean status = false;
+		//clickOn(UserTypeUMDropDown);
+		Thread.sleep(1000);
+		WebElement UMAdministrator1 = driver.findElementByName("SystemAdministrator");
+		WebElement UMNewUserType = driver.findElementByName("NewUserType");
+
+		
+		 if (Utype.equals(UMAdministrator1.getText())) {
+			clickOn(UMAdministrator1);
+			IsElementVisibleStatus(UMAdministrator1);
+			return true;
+		} else if (Utype.equals(UMNewUserType.getText())) {
+			clickOn(UMNewUserType);
+			IsElementVisibleStatus(UMNewUserType);
+			return true;
+		} 
+return status;
+	}
+
+	
 	// Click the UserType Drop down List
 	public void ClickUserTypeDropDown() throws InterruptedException {
 		clickOn(UserTypeUMDropDown);
@@ -343,10 +408,21 @@ public class UserManagementPage extends BaseClass {
 
 	// Select Sys Admin from the UserType drop-down list
 	public void SelectAdministrator() {
-		WebElement UMAdministrator = driver.findElementByName("System Administrator");
+		WebElement UMAdministrator = driver.findElementByName("SystemAdministrator");
 		clickOn(UMAdministrator);
 	}
 
+	// Select Sys Admin from the UserType drop-down list
+		public boolean AdministratorVisibleStatus() {
+			WebElement UMAdministrator = driver.findElementByName("SystemAdministrator");
+			 return IsElementVisibleStatus(UMAdministrator);
+		}
+
+		// Select NewuserType from the UserType drop-down list
+		public boolean NewuserTypeVisibleStatus() {
+			WebElement UMNewuserType = driver.findElementByName("NewUserType");
+			 return IsElementVisibleStatus(UMNewuserType);
+		}
 	// Select Supervisor from the UserType drop-down list
 	public void SelectSupervisor() {
 		WebElement UMSupervisor = driver.findElementByName("Supervisor");
@@ -359,10 +435,22 @@ public class UserManagementPage extends BaseClass {
 		clickOn(UMOperator);
 	}
 
+	// Select NewuserType from the UserType drop-down list
+	public void SelectNewuserType() {
+		WebElement newuserType = driver.findElementByName("NewUserType");
+		clickOn(newuserType);
+	}
+
+
 	// Enter Phone text
 	public void enterNewUserPhone(String Phone) {
 		ClearText(PhoneUMField);
 		enterText(PhoneUMField, Phone);
+	}
+	
+	// Fetch Phone text
+	public String get_UserPhoneTxt() {
+		return FetchText(PhoneUMField);
 	}
 
 	// Click Phone Filed
@@ -378,34 +466,59 @@ public class UserManagementPage extends BaseClass {
 
 	// Click Save button
 	public void ClickNewUserSaveButton() throws InterruptedException {
+		Actions ac=new Actions(driver);
+		ac.moveToElement(SaveUMBtn).sendKeys(Keys.PAGE_DOWN).perform();
+		Thread.sleep(500);
 		clickOn(SaveUMBtn);
 	}
+	
+	
 
 	// Click Back Button to move to AdminTile
-	public MainHubPage ClickBackButn() throws IOException {
-		WebElement BackUMBtn = driver.findElementByAccessibilityId("BackButton");
+	public MainHubPage ClickBackButn() throws IOException, InterruptedException {
+		WebElement BackUMBtn = driver.findElementByAccessibilityId("ArrowGlyph");//BackButton
 		clickOn(BackUMBtn);
+		Thread.sleep(1000);
 		return new MainHubPage();
 	}
-	
-	
+	  //Count number of users present in UserManagement Module
+    public int count_UserList()
+    {
+    	List<WebElement> uList = driver.findElementByAccessibilityId("UserListScrollViewer").findElements(By.className("ListBoxItem"));
+    	
+    	int count = 0;
+    	Actions act = new Actions(driver);
+    	for(WebElement list : uList)
+    	{
+    		if(IsElementVisibleStatus(list))
+    		{
+    			count++;
+    			act.sendKeys(Keys.ARROW_DOWN).build().perform();
+    		}
+    	}
+    	return count;
+    }
+ 
 	// Click Userlist window of UM Page
 	public void click_UsrLstBx() throws IOException {
 		WebElement usrListBox = driver.findElementByAccessibilityId("UsersListBox");
 		clickOn(usrListBox);
-		
+
 	}
 
 	// Select/Click any User in the UserList Panel
 	public void clickAnyUserinUserList(String UN) throws InterruptedException {
 		List<WebElement> Userslist = driver.findElementByAccessibilityId("UsersListBox")
 				.findElements(By.className("ListBoxItem"));
-		// System.out.println("Total Number of Users created: " + Userslist.size());
+		 System.out.println("Total Number of Users created: " + Userslist.size());
+		
 		Userslist.get(0).click();
 
+		//Userslist.get(1).click();
 		for (int i = 0; i < Userslist.size(); i++) {
 
 			String UNtext1 = GetUserNametext();
+			System.out.println("UNtext1"+" "+UNtext1);
 			// System.out.println(UNtext1);
 			if (UNtext1.equalsIgnoreCase(UN)) {
 				clickOn(UNUMField);
@@ -416,34 +529,101 @@ public class UserManagementPage extends BaseClass {
 			}
 		}
 	}
+	
+	// Verify if any User available in the UserList Panel
+	public boolean check_UserPresenceInThe_UserList(String UN) throws InterruptedException {
+		boolean flag = false;
+		List<WebElement> Userslist = driver.findElementByAccessibilityId("UsersListBox")
+				.findElements(By.className("ListBoxItem"));
+		// System.out.println("Total Number of Users created: " + Userslist.size());
+		if (Userslist.size()==0) {
+			return flag;
+		} else {
+			Userslist.get(0).click();
+
+			for (int i = 0; i < Userslist.size(); i++) {
+
+				String UNtext1 = GetUserNametext();
+				// System.out.println(UNtext1);
+				if (UNtext1.equalsIgnoreCase(UN)) {
+					clickOn(UNUMField);
+					flag = true;
+					break;
+				} else {
+					Actions ac = new Actions(driver);
+					ac.sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.RETURN).build().perform();
+				}
+			}
+			return flag;
+		}
+	}
 
 	// Click On All Checked boxes to customized the privileges
 	public void Click_AllCheckBox() throws InterruptedException, AWTException {
-		ClkscrollBar_up();
-		clickOn(AdminPriv);
+		//ClkscrollBar_up();
+		clickOn(AdminUMPriv);
+		clickOn(AdminPolicyPriv);
+		clickOn(AdminPreferencePriv);
+		clickOn(AdminHWMaintenancePriv);		
 		clickOn(RunQualification);
 		clickOn(RunCalibration);
-		clickOn(CreaeteEditAssetPriv);
+		clickOn(RunVerification);
+		clickOn(CreateAssetPriv);
+		clickOn(EditAssetPriv);
 		clickOn(DeleteAssets);
 		clickOn(CopyFilesReports);
-		clickOn(CreaeteEditSetupPriv);
+		clickOn(CreateSetupPriv);
+		clickOn(EditSetupPriv);
 		clickOn(DeleteSetup);
-		clickOn(ArchiveData);		
-		clickOn(CreaeteEditEquipPriv);
+		clickOn(ArchiveData);
+		clickOn(CreateEquipPriv);
+		clickOn(EditEquipPriv);
 		clickOn(DeleteEquipment);
 		clickOn(ManualSync);
 		clickOn(CreateReports);
 		clickOn(DeleteStudyFiles);
 		clickOn(CameraAccess);
-		ClkscrollBar_down();
 		clickOn(CreatePassFailTemplate);
 		clickOn(EditPassFailTemplate);
 		clickOn(DeletePassFailTemplate);
 		clickOn(AuditTrail);
+		clickOn(ChangeConsoleTime);
+		// Thread.sleep(1000);
+	}
+	
+	public void Click_ReqCheckBox() throws InterruptedException, AWTException {
+		//ClkscrollBar_up();
+		clickOn(AdminUMPriv);
+		clickOn(AdminPolicyPriv);
+		clickOn(AdminPreferencePriv);
+		clickOn(AdminHWMaintenancePriv);		
+		clickOn(RunQualification);
+		clickOn(RunCalibration);
+		clickOn(RunVerification);
+		clickOn(CreateAssetPriv);
+		clickOn(EditAssetPriv);
+		clickOn(DeleteAssets);
+		clickOn(CopyFilesReports);
+		clickOn(CreateSetupPriv);
+		clickOn(EditSetupPriv);
+		clickOn(DeleteSetup);
+		clickOn(ArchiveData);
+		clickOn(CreateEquipPriv);
+//		clickOn(EditEquipPriv);
+		clickOn(DeleteEquipment);
+		clickOn(ManualSync);
+		clickOn(CreateReports);
+		clickOn(DeleteStudyFiles);
+		clickOn(CameraAccess);
+		clickOn(CreatePassFailTemplate);
+		clickOn(EditPassFailTemplate);
+		clickOn(DeletePassFailTemplate);
+		clickOn(AuditTrail);
+		clickOn(ChangeConsoleTime);
 		// Thread.sleep(1000);
 	}
 
-	//Scroll down and click on AuditTrail user privilege checkbox
+	// Scroll down and click on AuditTrail user privilege checkbox
 	public void ClkAuditTrail() throws InterruptedException, AWTException {
 
 		WebElement scrollbar = driver.findElementByAccessibilityId("VerticalSmallIncrease");
@@ -455,8 +635,8 @@ public class UserManagementPage extends BaseClass {
 		Thread.sleep(500);
 
 	}
-	
-	//Scroll Up and click 3 times
+
+/*	// Scroll Up and click 3 times
 	public void ClkscrollBar_up() throws InterruptedException, AWTException {
 
 		WebElement scrollbar = driver.findElementByAccessibilityId("VerticalSmallDecrease");
@@ -465,7 +645,7 @@ public class UserManagementPage extends BaseClass {
 		clickOn(scrollbar);
 	}
 
-	//Scroll down and click 3 times
+	// Scroll down and click 3 times
 	public void ClkscrollBar_down() throws InterruptedException, AWTException {
 
 		WebElement scrollbar = driver.findElementByAccessibilityId("VerticalSmallIncrease");
@@ -473,49 +653,67 @@ public class UserManagementPage extends BaseClass {
 		clickOn(scrollbar);
 		clickOn(scrollbar);
 	}
+	*/
 
-	// check/select Create/Edit Asset Privilege checkbox
-	public void clickPrivCreateEditAsset() throws InterruptedException {
-		clickOn(UMAssetPriv);
-		Thread.sleep(1000);
+	// Verify if Run Qual Privilege checkbox enabled or not
+	public boolean PrivRunQual_Enablestatus() {
+		return IsElementEnabledStatus(RunQualification);
 	}
-
-	// Verify if Create/Edit Asset Privilege checked/selected or not
-	public boolean PrivCreateEditAssetgstatus() {
-		return checkboxSelectStatus(UMAssetPriv);
-	}
-
-	// check/select Run Qual Privilege checkbox
+	
+	// click/select Run Qual Privilege checkbox
 	public void clickPrivRunQual() throws InterruptedException {
-		clickOn(UMQualPriv);
+		clickOn(RunQualification);
 		Thread.sleep(1000);
 	}
 
 	// Verify if Run Qual Privilege checked/selected or not
 	public boolean PrivRunQualstatus() {
-		return checkboxSelectStatus(UMQualPriv);
+		return checkboxSelectStatus(RunQualification);
 	}
-
-	// check/select Create/Edit Setup Privilege checkbox
-	public void clickPrivCreateEditSetup() throws InterruptedException {
-		clickOn(UMSetupPriv);
-		Thread.sleep(1000);
-	}
-
-	// Verify if Create/Edit Setup Privilege checked/selected or not
-	public boolean PrivCreateEditSetupstatus() {
-		return checkboxSelectStatus(UMSetupPriv);
-	}
-
+	
+	
 	// check/select Run Cal Privilege checkbox
 	public void clickPrivRunCal() throws InterruptedException {
-		clickOn(UMCalPriv);
+		clickOn(RunCalibration);
 		Thread.sleep(1000);
 	}
 
 	// Verify if Run Cal Privilege checked/selected or not
 	public boolean PrivRunCalstatus() {
-		return checkboxSelectStatus(UMCalPriv);
+		return checkboxSelectStatus(RunCalibration);
+	}
+	
+	// check/select Run Verification Privilege checkbox
+	public void click_PrivRunVerf() throws InterruptedException {
+		clickOn(RunVerification);
+		Thread.sleep(1000);
+	}
+	
+	// Verify if Run Verification Privilege checked/selected or not
+	public boolean RunVerifcationstatus() {
+		return checkboxSelectStatus(RunVerification);
+	}
+
+	// check/select Create Setup Privilege checkbox
+	public void click_CreatSetupPriv() throws InterruptedException {
+		clickOn(CreateSetupPriv);
+		Thread.sleep(1000);
+	}
+	
+	// Verify if Create Setup Privilege checked/selected or not
+	public boolean Create_SetupPrivstatus() {
+		return checkboxSelectStatus(CreateSetupPriv);
+	}
+		
+	// check/select Edit Setup Privilege checkbox
+	public void click_EditSetupPriv() throws InterruptedException {
+		clickOn(EditSetupPriv);
+		Thread.sleep(1000);
+	}
+
+	// Verify if Edit Setup Privilege checked/selected or not
+	public boolean Edit_SetupPrivstatus() {
+		return checkboxSelectStatus(EditSetupPriv);
 	}
 
 	// Fetch the Save Alert message
@@ -530,6 +728,21 @@ public class UserManagementPage extends BaseClass {
 		return IsElementVisibleStatus(alertMsg);
 	}
 
+	
+	public boolean Permission_AlertMsg_text() throws InterruptedException {
+		boolean status = false;
+		try
+		{
+			WebElement Msg = driver.findElementByAccessibilityId("displayMessageTextBlock");
+			IsElementVisibleStatus(Msg);
+			status = true;
+		}
+		catch (Exception e) {
+			status = false;
+		}
+		
+		return status;
+	}
 	// Close alert message if visible
 	public void click_Close_alertmsg() throws InterruptedException {
 		if (!IsElementVisibleStatus(driver.findElementByAccessibilityId("displayMessageTextBlock"))) {
@@ -547,9 +760,8 @@ public class UserManagementPage extends BaseClass {
 	}
 
 	// Click on the User Image Tile Button
-	public void click_UserImageTile() throws InterruptedException {
-		WebElement UserImgTileBtn = driver.findElementByAccessibilityId("UserImage");
-		clickOn(UserImgTileBtn);
+	public void click_UserImageTile() throws InterruptedException {		
+		clickOn(UMImgBtn);
 		// Thread.sleep(1000);
 	}
 
@@ -566,22 +778,44 @@ public class UserManagementPage extends BaseClass {
 		clickOn(CameraIcon);
 		// Thread.sleep(2000);
 	}
+	
+	//Save the image clicked
+	public void Capture_Img(String Img_Name) throws IOException {		
+		tu.capture_element_screenshot(driver, UMImgBtn, "TestData", Img_Name);
+
+	}
 
 	// Camera On Header Title is Visible ...
 	public boolean IsCameracloseBtn_Enable() {
-		WebElement CameraClose = driver.findElementByAccessibilityId("Close");
+		WebElement CameraClose = driver.findElementByName("Close Camera");
 		return IsElementEnabledStatus(CameraClose);
-	}
+	}	
 
 	// check/select Disable User CheckBox
 	public void Select_DisableUserCheckBox() throws InterruptedException {
 		clickOn(DisableCheckbox);
 	}
-
-	// public boolean CreaeteEditAssetPrivstatus() {
-	public boolean IsDisableUserCheckBox_state() {
+	
+	
+	// Get DisableUserCheckBox enable status 
+	public boolean DisableUserCheckBox_Enablestate() {
 		return IsElementEnabledStatus(DisableCheckbox);
 	}
+	
+	// Check if DisableUserCheckBox checked or not
+	public boolean DisableUserCheckBox_IsChecked() {
+		String checkUncheckTxt = DisableCheckbox.getAttribute("Toggle.ToggleState");
+		//System.out.println(checkUncheckTxt);
+		boolean flag;
+		
+		if (checkUncheckTxt.equalsIgnoreCase("1")) {
+			flag = true;
+		} else {
+			flag = false;
+		}
+		 return flag;
+	}
+	
 
 	// Does it display the Save Alert message if a user disable his own account
 	public boolean DisableAlertMsgVisible() throws InterruptedException {
@@ -595,14 +829,54 @@ public class UserManagementPage extends BaseClass {
 		clickOn(ok);
 	}
 
-	// Verify if Admin Privilege checked/selected or not
-	public boolean Adminstatus() {
-		return checkboxSelectStatus(AdminPriv);
+	// Verify if Admin User Management Privilege checked/selected or not
+	public boolean AdminUMstatus() {
+		return checkboxSelectStatus(AdminUMPriv);
+	}
+	public void click_UMPrivilege() {
+		if(!checkboxSelectStatus(AdminUMPriv))
+		{
+			clickOn(AdminUMPriv);
+		}
+	}
+	//Click on UMStatus checkbox
+	public void clickAdminUMstatus() {
+		clickOn(AdminUMPriv);
+	}
+	// Click on Policy status checkbox
+		public void  clickAdminPolicy() {
+			clickOn(AdminPolicyPriv);
+		}
+
+	
+
+	// Verify if AdminPolicyPriv Privilege checked/selected or not
+	public boolean AdminPolicystatus() {
+		return checkboxSelectStatus(AdminPolicyPriv);
+	}
+	
+	// Verify if AdminPreferencePriv Privilege checked/selected or not
+	public boolean AdminsPreferencetatus() {
+		return checkboxSelectStatus(AdminPreferencePriv);
+	}
+	
+	// Verify if AdminHWMaintenance Privilege checked/selected or not
+	public boolean AdminHWMaintenancestatus() {
+		return checkboxSelectStatus(AdminHWMaintenancePriv);
+	}
+	
+	public void ClickCreate_Equipmentstatus() {
+		clickOn(CreateEquipPriv);
 	}
 
-	// Verify if Create/Edit Equipment Privilege checked/selected or not
-	public boolean CreateAndEditEquipmentstatus() {
-		return checkboxSelectStatus(CreaeteEditEquipPriv);
+	// Verify if Create Equipment Privilege checked/selected or not
+	public boolean Create_Equipmentstatus() {
+		return checkboxSelectStatus(CreateEquipPriv);
+	}
+	
+	// Verify if Edit Equipment Privilege checked/selected or not
+	public boolean Edit_Equipmentstatus() {
+		return checkboxSelectStatus(EditEquipPriv);
 	}
 
 	// Verify if Create Reports Privilege checked/selected or not
@@ -661,7 +935,7 @@ public class UserManagementPage extends BaseClass {
 	}
 
 	// Verify if Camera Access Privilege checked/selected or not
-	public boolean CameraAccessstatus() {
+	public boolean CameraAccessPrivstatus() {
 		return checkboxSelectStatus(CameraAccess);
 	}
 
@@ -675,36 +949,46 @@ public class UserManagementPage extends BaseClass {
 		return checkboxSelectStatus(DeletePassFailTemplate);
 	}
 
-	// Verify if Create/Edit Asset Privilege checked/selected or not
-	public boolean CreaeteEditAssetPrivstatus() {
-		return checkboxSelectStatus(CreaeteEditAssetPriv);
+	// Verify if Edit Asset Privilege checked/selected or not
+	public boolean Create_AssetPrivstatus() {
+		return checkboxSelectStatus(CreateAssetPriv);
+	}
+	
+	// Verify if Edit Asset Privilege checked/selected or not
+	public boolean Edit_AssetPrivstatus() {
+		return checkboxSelectStatus(EditAssetPriv);
 	}
 
-	// Click on the Create/Edit Asset Privilege Check Box
-	public void Click_CreaeteEditAssetCheckBox() {
-		clickOn(CreaeteEditAssetPriv);
+	// Click on the Create Asset Privilege Check Box
+	public void Click_Create_AssetCheckBox() {
+		clickOn(CreateAssetPriv);
+	}
+	
+	// Click on the Edit Asset Privilege Check Box
+	public void Click_EditAssetCheckBox() {
+		clickOn(EditAssetPriv);
 	}
 
-	// Verify if Create/Edit setup Privilege checked/selected or not
-	public boolean CreaeteEditSetupstatus() {
-		return checkboxSelectStatus(CreaeteEditSetupPriv);
+	// Verify if Change Console Time checked/selected or not
+	public boolean ChangeConsoleTime_Priv_status() {
+		return checkboxSelectStatus(ChangeConsoleTime);
 	}
-
-	// Verify if Run Qualification Privilege checked/selected or not
-	public boolean RunQualificationstatus() {
-		return checkboxSelectStatus(RunQualification);
-	}
-
-	// Verify if Run Calibration Privilege checked/selected or not
-	public boolean RunCalibrationstatus() {
-		return checkboxSelectStatus(RunCalibration);
-	}
-
+	
 	// Click UsersListButton button
 	public void ClickUsersListButton() {
 		clickOn(UsersListButton);
+		
 	}
 
+	public void click_PDFOKBtn() throws AWTException, InterruptedException
+	{
+		Robot r = new Robot();
+		Thread.sleep(3000);
+		r.keyPress(KeyEvent.VK_ENTER);
+		r.keyRelease(KeyEvent.VK_ENTER);
+		r = null;
+		
+	}
 	// To open the user list pop up presence
 	public boolean UserListOpenPopupvisible() throws InterruptedException {
 		driver.switchTo().activeElement();
@@ -714,34 +998,31 @@ public class UserManagementPage extends BaseClass {
 	}
 
 	// Click on Delete button
-	public void ClickDeletebtn() {
+	public void ClickDeletebtn() throws InterruptedException {
+		Actions act=new Actions(driver);
+		Thread.sleep(1000);
+		act.moveToElement(DeleteUMBtn).sendKeys(Keys.PAGE_DOWN).perform();
+		Thread.sleep(1000);
 		clickOn(DeleteUMBtn);
 	}
+	
+	// Click on Delete button
+		public void ClickDeletebtn_1() throws InterruptedException {
+			/*
+			 * Actions act=new Actions(driver); Thread.sleep(1000);
+			 * act.moveToElement(DeleteUMBtn).sendKeys(Keys.PAGE_DOWN).perform();
+			 */
+			Thread.sleep(1000);
+			clickOn(DeleteUMBtn);
+		}
+	
+	
 
 	// confirmation pop-up should be displayed for Delete user
 	public boolean Delete_confirmationPopupvisible() throws InterruptedException {
-		WebElement DeletePopup = driver.findElementByAccessibilityId("TitleBar");
+		WebElement DeletePopup = driver.findElementByAccessibilityId("Popup Window");
 		return IsElementVisibleStatus(DeletePopup);
 	}
-
-	// Click on "Yes" button from the delete confirmation pop-up
-	public void Delete_ClickYesBtn() throws InterruptedException {
-		WebElement Yesbtn = driver.findElementByAccessibilityId("Button1");
-		clickOn(Yesbtn);
-	}
-
-	// Click on "No" button from the delete confirmation pop-up
-	public void Delete_ClickNoBtn() throws InterruptedException {
-		WebElement Nobtn = driver.findElementByAccessibilityId("Button0");
-		clickOn(Nobtn);
-	}
-
-	/*
-	 * // Deleted alert message visible public boolean Delete_alertvisible() throws
-	 * InterruptedException { WebElement Deletealert =
-	 * driver.findElementByAccessibilityId("displayMessageTextBlock"); return
-	 * IsElementVisibleStatus(Deletealert); }
-	 */
 
 	// Click on the Search box and enter valid user name
 	public void EnterdatainSearchBox(String entrUN) throws InterruptedException {
@@ -750,37 +1031,71 @@ public class UserManagementPage extends BaseClass {
 		enterText(SrchBox, entrUN);
 	}
 
-	// User1
-	public boolean IsSearchNamevisible(String UN) throws InterruptedException {
-		WebElement srchname = driver.findElementByName(UN);
-		return IsElementEnabledStatus(srchname);
-	}
-
 	// Click cancel button
 	public void ClickCancelBtn() {
+		WebElement	CancelUMBtn = driver.findElementByAccessibilityId("CancelButton");
+		Actions act=new Actions(driver);
+		act.moveToElement(CancelUMBtn).sendKeys(Keys.PAGE_DOWN).perform();
 		clickOn(CancelUMBtn);
 	}
 
 	public boolean Iscancelvisible() throws InterruptedException {
+		WebElement	CancelUMBtn = driver.findElementByName("CancelButton");
 		return IsElementVisibleStatus(CancelUMBtn);
 	}
+	
 
 	// Create First User of the System
-	public LoginPage FirstUserCreation(String NewUN, String NewUID, String NewPW, String NewCPW, String Title,
-			String Phone, String email) throws InterruptedException, IOException {
-		ClickNewUser();
-		enterNewUserName(NewUN);
-		enterNewUserID(NewUID);
-		enterNewUserPW(NewPW);
-		enterNewUserConfPW(NewCPW);
-		enterNewUserTitle(Title);
-		enterNewUserPhone(Phone);
-		enterNewUserEmail(email);
-		ClickNewUserSaveButton();
+	// Create First User of the System
+		public LoginPage FirstUserCreation(String NewUN, String NewUID, String NewPW, String NewCPW, String Title,
+				String Phone, String email) throws InterruptedException, IOException {
+			ClickNewUser();
+			enterNewUserName(NewUN);
+			enterNewUserID(NewUID);
+			enterNewUserPW(NewPW);
+			enterNewUserConfPW(NewCPW);
+			enterNewUserTitle(Title);
+			ClickUserTypeDropDown();
+			SelectAdministrator();
+			enterNewUserPhone(Phone);
+			enterNewUserEmail(email);
+			Thread.sleep(1000);
+			Actions ac=new Actions(driver);
+			ac.moveToElement(SaveUMBtn).sendKeys(Keys.PAGE_DOWN).perform();
+			Thread.sleep(1000);
+			ClickNewUserSaveButton();
+			Thread.sleep(1500);
+			tu.click_OK_popup();
+			Thread.sleep(1000);
+			return new LoginPage();
+		}
 
-		return new LoginPage();
-	}
+		
+		public void FirstUserCreation_1(String NewUN, String NewUID, String NewPW, String NewCPW, String Title,
+				String Phone, String email) throws InterruptedException, IOException {
+			ClickNewUser();
+			enterNewUserName(NewUN);
+			enterNewUserID(NewUID);
+			enterNewUserPW(NewPW);
+			enterNewUserConfPW(NewCPW);
+			enterNewUserTitle(Title);
+			ClickUserTypeDropDown();
+			SelectAdministrator();
+			enterNewUserPhone(Phone);
+			enterNewUserEmail(email);
+			Thread.sleep(1000);
+			Actions ac=new Actions(driver);
+			ac.moveToElement(SaveUMBtn).sendKeys(Keys.PAGE_DOWN).perform();
+			Thread.sleep(1000);
+			ClickNewUserSaveButton();
+			Thread.sleep(1500);
+			
+			
+		}
 
+		
+		
+		
 	// Create a New Admin User
 	public void CreateAdminUser(String UID, String PW, String NewUN, String NewUID, String NewPW, String Title,
 			String Phone, String email) throws InterruptedException {
@@ -794,10 +1109,13 @@ public class UserManagementPage extends BaseClass {
 		SelectAdministrator();
 		enterNewUserPhone(Phone);
 		enterNewUserEmail(email);
+		Actions ac=new Actions(driver);
+		ac.moveToElement(SaveUMBtn).sendKeys(Keys.PAGE_DOWN).perform();
+		Thread.sleep(500);
 		ClickNewUserSaveButton();
-
 		UserLoginPopup(UID, PW);
-
+		Thread.sleep(1000);
+		tu.click_OK_popup();
 	}
 
 	// Create a New Supervisor User
@@ -816,7 +1134,8 @@ public class UserManagementPage extends BaseClass {
 		ClickNewUserSaveButton();
 
 		UserLoginPopup(UID, PW);
-
+		Thread.sleep(1000);
+		tu.click_OK_popup();
 	}
 
 	// Create a New Operator User
@@ -835,19 +1154,28 @@ public class UserManagementPage extends BaseClass {
 		ClickNewUserSaveButton();
 
 		UserLoginPopup(UID, PW);
-
+		Thread.sleep(1000);
+		tu.click_OK_popup();
 	}
 
 	// User Management Creation with Mandatory fields
 	public void UMCreation_MandatoryFields(String UName, String UID, String Pwd, String Titl, String Utype)
 			throws InterruptedException {
+		Actions ac=new Actions(driver);
+		//WebElement info=driver.findElementByAccessibilityId("UserImage");
+		//ac.moveToElement(info).sendKeys(Keys.PAGE_UP).perform();
 		enterNewUserName(UName);
 		enterNewUserID(UID);
 		enterNewUserPW(Pwd);
 		enterNewUserConfPW(Pwd);
 		enterNewUserTitle(Titl);
+		Thread.sleep(1000);
 		select_UserType(Utype);
 		Thread.sleep(1000);
+		//Actions ac=new Actions(driver);
+		ac.moveToElement(SaveUMBtn).sendKeys(Keys.PAGE_DOWN).perform();
+		Thread.sleep(500);
+		
 		ClickNewUserSaveButton();
 	}
 
@@ -864,17 +1192,20 @@ public class UserManagementPage extends BaseClass {
 	}
 
 	// User Management Creation with Non Mandatory fields
-	public void UMCreation_NonmandatoryFields(String UName, String UID, String Pwd, String Cpwd, String Titl,
+	public void UMCreation_NonmandatoryFields(String UName, String UID, String Pwd, String Titl,
 			String Utype, String phno, String Emil) throws InterruptedException {
 		enterNewUserName(UName);
 		enterNewUserID(UID);
 		enterNewUserPW(Pwd);
-		enterNewUserConfPW(Cpwd);
+		enterNewUserConfPW(Pwd);
 		enterNewUserTitle(Titl);
 		select_UserType(Utype);
 		enterNewUserPhone(phno);
 		enterNewUserEmail(Emil);
 		Thread.sleep(1000);
+		Actions ac=new Actions(driver);
+		ac.moveToElement(SaveUMBtn).sendKeys(Keys.PAGE_DOWN).perform();
+		Thread.sleep(500);
 		ClickNewUserSaveButton();
 	}
 
@@ -888,10 +1219,31 @@ public class UserManagementPage extends BaseClass {
 		enterNewUserConfPW(Cpwd);
 		enterNewUserTitle(Titl);
 		select_UserType(Utype);
-		ClickNewUserSaveButton();
+		Actions ac=new Actions(driver);
+		ac.moveToElement(SaveUMBtn).sendKeys(Keys.PAGE_DOWN).perform();
+		Thread.sleep(500);
+		//ClickNewUserSaveButton();
 
 	}
+	// Check if Policies tab is displayed
+				public boolean IsPolicies_tabDisplayed() {
+					//PoliciesButton
+					return IsElementVisibleStatus(PoliciesHeaderText);
+				}
 
+
+				// Check if Policies page is displayed
+							public boolean PreferenceTabDisplayed() {
+								//PoliciesButton
+								return IsElementVisibleStatus(PreferencesHeaderText);
+							}
+	// Click on PoliciesHeaderText
+	public PoliciesPage Click_Policy() throws IOException {
+		clickOn(PoliciesHeaderText);
+		return new PoliciesPage();
+	}
+
+	
 	// User Management Creation with ALL fields
 	public void UMCreation_AllFields(String UName, String UID, String Pwd, String Title, String Utype, String phno,
 			String Email, String ImageName) throws InterruptedException, AWTException, IOException {
@@ -903,25 +1255,78 @@ public class UserManagementPage extends BaseClass {
 		select_UserType(Utype);
 		enterNewUserPhone(phno);
 		enterNewUserEmail(Email);
-		selectUserImg(ImageName);
+		// selectUserImg(ImageName);
 		Thread.sleep(500);
 		ClickNewUserSaveButton();
 	}
 	
-	// User Management Creation with ALL fields
-	public void UMCreation_mxUsers(String UName, String UID, String Pwd, String Title, String Utype, String phno,
-			String Email, String ImageName) throws InterruptedException, AWTException, IOException {
-		enterNewUserName(UName);
-		enterNewUserID(UID);
-		enterNewUserPW(Pwd);
-		enterNewUserConfPW(Pwd);
-		enterNewUserTitle(Title);
-		select_UserType(Utype);
-		//enterNewUserPhone(phno);
-		//enterNewUserEmail(Email);
-		//selectUserImg(ImageName);
-		Thread.sleep(500);
-		ClickNewUserSaveButton();
+	public void DelEquipment1() {
+		clickOn(DeleteEquipment);
+
 	}
 
+
+	public void CreateEquipment_checkbox() {
+		WebElement eqi=driver.findElementByAccessibilityId("EquipmentPrivlegesCheckBox");
+		clickOn(eqi);
+
+	}
+
+	public void ModifyEquipment_checkbox() {
+		WebElement Modyeqi=driver.findElementByAccessibilityId("ModifyEquipmentPrivlegesCheckBox");
+		clickOn(Modyeqi);
+
+	}
+
+	public void Click_manualsyncBox1() {
+		clickOn(ManualSync);
+
+	}
+
+	// Click on the Create Asset Privilege Check Box
+	public void Click_manualsyncBox() {
+		clickOn(ManualSync);
+	}
+	// verify New_User_Type is available in UserType
+
+	public boolean isNewUserType_available() throws InterruptedException {
+		clickOn(UserTypeUMDropDown);
+		Thread.sleep(1000);
+		WebElement NewUserType = driver.findElementByName("NewUserType");
+		return IsElementVisibleStatus(NewUserType);
+	}
+
+
+	public boolean isAdministrator_available() throws InterruptedException {
+		clickOn(UserTypeUMDropDown);
+		Thread.sleep(1000);
+		WebElement administrator = driver.findElementByName("SystemAdministrator");
+		return IsElementVisibleStatus(administrator);
 }
+	
+	// Select UserType
+		public boolean userTypeAvilability(String Utype) throws InterruptedException {
+			// System.out.println(Utype);
+			clickOn(UserTypeUMDropDown);
+			Thread.sleep(1000);
+			WebElement UMAdministrator1 = driver.findElementByName("SystemAdministrator");
+			
+			WebElement UMnewUserType = driver.findElementByName("NewUserType");
+
+			if (Utype.equals(UMnewUserType.getText())) {
+				clickOn(UMnewUserType);
+				Thread.sleep(500);
+				
+			} 
+			else if(Utype.equals(UMAdministrator1.getText())) {
+			
+				clickOn(UMAdministrator1);
+				
+			}
+			
+			return true;
+		}
+		
+		
+}
+

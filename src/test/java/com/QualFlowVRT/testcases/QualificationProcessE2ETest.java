@@ -94,6 +94,7 @@ public class QualificationProcessE2ETest extends BaseClass{
 		MainHubPage = assetHubPage.click_BackBtn();	
 		FileManagementPage = MainHubPage.ClickFileManagementTitle();
 		FM_SyncInPage = FileManagementPage.ClickSyncInBtn_SyncinPage(getUID("adminFull"), getPW("adminFull"));
+		//FM_SyncInPage = FileManagementPage.ClickSyncInBtn_SyncinPage("1","111111");
 		FM_SyncInPage.enter_Filepath("syncin");
 		FM_SyncInPage.unSelect_FilterBtn();
 		SyncInAssetListPage = FM_SyncInPage.click_SyncInOK_btn();
@@ -190,11 +191,11 @@ public class QualificationProcessE2ETest extends BaseClass{
 		SelectBaseStationPage = assetDetailsPage2.Enter_SOP(SetupSOP, StartQual_Hours, StartQual_Min, StartQual_Sec);
 		Thread.sleep(20000);
 		SelectBaseStationPage.Enter_BS_IPAddress(BSIP);
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		SelectBaseStationPage.Enter_Add_btn();
 		Thread.sleep(8000);
 		SelectBaseStationPage.click_BaseStation(BSIP);
-		Thread.sleep(2000); 
+		Thread.sleep(3000); 
 		SelectLoggersPage = SelectBaseStationPage.Click_ConnectBtn();   
 		Thread.sleep(3000);
 		//Conduct Force Idle Operation
@@ -227,7 +228,7 @@ public class QualificationProcessE2ETest extends BaseClass{
 		QualificationPage.click_Stop_qualbtn();
 		UserLoginPopup(UID, PW);
 		ReadLoggersPage = QualificationPage.handle_lgrStatusPopup_QualSTop(FPath2);
-		Thread.sleep(10000);
+		Thread.sleep(5000);
 		ReadLoggersPage.click_SaveSTudybtn(FPath2);
 //		ReadLoggersPage.click_saveBtn(FPath2); 
 		UserLoginPopup(UID, PW);
